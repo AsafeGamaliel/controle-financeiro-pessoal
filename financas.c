@@ -50,8 +50,10 @@ typedef struct {
 
 // incializa a lista com uns valores padrões
 void inicializarListaComValoresPadroes(Lista *l, const Registro *registros, const int qtd);
-// Insere um nó no final da lista
-int inserirFim(Lista *l, const Registro *r);
+// Compara duas datas e questiona se novo tem data menor do que aux
+int isDataMenor(No *aux, No *novo);
+// Insere um nó no ordenado por data
+int inserirOrdenadoPorData(Lista *l, const Registro *r);
 // Deixa o texto de nome e resumo mais compacto
 void imprimirTextoLimpo(const char *texto, int limite);
 // Lista os registros na tela (com execeção do resumo)
@@ -105,7 +107,7 @@ int main(void) {
 void inicializarListaComValoresPadroes(Lista *l, const Registro *registros, const int qtd) {
     for (int i = 0; i < qtd; i++)
     {
-        int ok = inserirFim(l, &registros[i]);
+        int ok = inserirOrdenadoPorData(l, &registros[i]);
         if(ok) {
             printf("Registros efetuado com sucesso!\n");
         } else {
@@ -114,26 +116,32 @@ void inicializarListaComValoresPadroes(Lista *l, const Registro *registros, cons
     }
 }
 
-// Insere um nó no final da lista:
-// Cria um nó, valida se foi criado:
-// CASO SIM: faz as alterações abaixo e retorna 1 (sucesso).
-// --> coloca no No novo info o parametro Registro r e no prox igual a NULL
-// --> coloca sua referência no último No da lista
-// CASO NÃO: retorna 0 dizendo que o programa falhou.
-int inserirFim(Lista *l, const Registro *r) {
+// Compara duas datas e questiona se novo tem data menor do que aux
+int isDataMenor(No *aux, No *novo) {
+    int dataAux = aux->info.data.ano * 10000 + aux->info.data.mes * 100 + aux->info.data.dia;
+    int dataNovo = novo->info.data.ano * 10000 + novo->info.data.mes * 100 + novo->info.data.dia;
+    
+    return dataAux > dataNovo;
+}
+
+// Insere um nó ordenado por data:
+int inserirOrdenadoPorData(Lista *l, const Registro *r) {
     No *novo = (No *) malloc(sizeof(No));
     int ok = 0;
     if(novo != NULL) {
         novo->info = *r;
         novo->prox = NULL;
         
-        if(l->inicio == NULL) {
+        if(l->inicio == NULL || isDataMenor(l->inicio, novo)) {
+            novo->prox = l->inicio;
             l->inicio = novo;
         } else {
-            No *aux = l-> inicio;
-            while(aux->prox != NULL) {
+            No *aux = l->inicio;
+        
+            while(aux->prox != NULL && !isDataMenor(aux->prox, novo)) {
                 aux = aux->prox;
             }
+            novo->prox = aux->prox;
             aux->prox = novo;
         }
 
