@@ -82,10 +82,8 @@ No *buscarPorPosicao(const Lista *l, int posicao);
 void alterarRegistroPorPosicao(Lista *l, int posicao, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME], int qtdCategorias, int qtdTiposPagamentos);
 // remove registros por posicao
 void removerRegistroPorPosicao(Lista *l, int posicao);
-// lista por categoria
-void listarPorCategoria(const Lista *l, int categoria, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
-// lista por categoria por mes
-void listarPorCategoriaNoMes(const Lista *l, int categoria, int mes, int ano, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
+void relatorioPorCategoria(const Lista *l, const char categorias[][TAM_NOME], int qtdCategorias);
+void relatorioCategoriaPorMes(const Lista *l, int ano, const char categorias[][TAM_NOME], int qtdCategorias);
 
 int main(void) {
     Lista entradas = {NULL, 0};
@@ -161,24 +159,38 @@ int main(void) {
                 }
                 break;
             case 11:
-                categoria = validarNumeroInteiroNoIntervalo("Categorias", 1,qtdCategoriasEntrada, 2, categoriasEntrada);
-                listarPorCategoria(&entradas, categoria, categoriasEntrada, tiposPagamentos);
+                relatorioPorCategoria(&entradas,categoriasEntrada,qtdCategoriasEntrada);
                 break;
             case 12:
-                categoria = validarNumeroInteiroNoIntervalo("Categorias", 1,qtdCategoriasSaida, 2, categoriasSaida);
-                listarPorCategoria(&saidas, categoria, categoriasSaida, tiposPagamentos);
+                relatorioPorCategoria(&saidas,categoriasSaida,qtdCategoriasSaida);
                 break;
             case 13:
-                categoria = validarNumeroInteiroNoIntervalo("Categorias", 1,qtdCategoriasEntrada, 2, categoriasEntrada);
-                mes = validarNumeroInteiroNoIntervalo("Digite o mês do registro [1-12]: ", 1, 12, 0, 0);
                 ano = validarNumeroInteiroNoIntervalo("Digite o ano do registro [2020-2030]: ", 2020, 2030, 0, 0);
-                listarPorCategoriaNoMes(&entradas, categoria, mes, ano, categoriasEntrada, tiposPagamentos);
+                relatorioCategoriaPorMes(&entradas, ano, categoriasEntrada, qtdCategoriasEntrada);
                 break;
             case 14:
-                categoria = validarNumeroInteiroNoIntervalo("Categorias", 1,qtdCategoriasSaida, 2, categoriasSaida);
-                mes = validarNumeroInteiroNoIntervalo("Digite o mês do registro [1-12]: ", 1, 12, 0, 0);
                 ano = validarNumeroInteiroNoIntervalo("Digite o ano do registro [2020-2030]: ", 2020, 2030, 0, 0);
-                listarPorCategoriaNoMes(&saidas, categoria, mes, ano, categoriasSaida, tiposPagamentos);
+                relatorioCategoriaPorMes(&saidas, ano, categoriasSaida, qtdCategoriasSaida);
+                break;
+            case 15:
+                // Exemplo dentro de um case do switch na main:
+                float min = validarNumeroFloat("Digite o valor minimo para filtrar: R$");
+                int qtdFiltrados = 0;
+
+                Registro *resultados = filtrarPorValorMinimo(&saidas, min, &qtdFiltrados);
+
+                if (resultados == NULL) {
+                    printf("\nNenhum registro encontrado com valor >= R$%.2f.\n", min);
+                } else {
+                    printf("\nForam encontrados %d registros:\n", qtdFiltrados);
+                    for (int i = 0; i < qtdFiltrados; i++) {
+                        imprimirRegistro(resultados[i], categoriasSaida, tiposPagamentos);
+                    }
+
+                    // Essencial: libera o vetor dinâmico após o uso para não vazar memória!
+                    free(resultados);
+                    resultados = NULL;
+                }
                 break;
             case 0:
                 printf("\nPrograma finalizado com sucesso!\n\n");
@@ -668,136 +680,107 @@ void listarRegistro(const Lista *l, const char categorias[][TAM_NOME], const cha
     printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
 }
 
-// lista por categoria
-void listarPorCategoria(const Lista *l, int categoria, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+void relatorioPorCategoria(const Lista *l, const char categorias[][TAM_NOME], int qtdCategorias) {
+    // 1. Cria o vetor zerado (1 posição para cada categoria)
+    float totais[qtdCategorias];
+    for (int i = 0; i < qtdCategorias; i++) {
+        totais[i] = 0.0f;
+    }
+
+    // 2. Percorre a lista encadeada acumulando cada valor no índice da sua categoria
     No *p = l->inicio;
-    int posicao = 0;
-    float total = 0;
-    int qtd = 0;
-
-    printf("\n========================================================= LISTA POR CATEGORIA =========================================================\n");
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
-    printf("%*s%7s%*s | %*s%4s%*s | %*s%4s%*s | %*s%6s%*s | %*s%s%*s | %*s%s%*s | %*s%s\n",
-        2, "",
-        "POSICAO",
-        2, "",
-        3, "",
-        "DATA",
-        3, "",
-        7, "",
-        "NOME",
-        7, "",
-        10, "",
-        "RESUMO",
-        10, "",
-        6, "",
-        "CATEGORIA",
-        5, "",
-        5, "",
-        "PAGAMENTO",
-        6, "",
-        3, "",
-        "VALOR"
-    );
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
-
-    while(p != NULL) {
-        if(p->info.categoria == categoria) {
-            printf("%*s%03d%*s | %02d/%02d/%04d | ", 
-            4, "",
-            posicao + 1,
-            4, "",
-            p->info.data.dia,
-            p->info.data.mes,
-            p->info.data.ano
-            );
-
-            imprimirTextoLimpo(p->info.nome, 18);
-            printf(" | ");
-            imprimirTextoLimpo(p->info.resumo, 26);
-            printf(" | ");
-            imprimirTextoLimpo(categorias[p->info.categoria - 1], 20);
-            printf(" | ");
-            imprimirTextoLimpo(tiposPagamentos[p->info.tipoPagamento - 1], 20);
-            printf(" | ");
-
-            printf("%*sR$%6.2f\n", 2, "", p->info.valor);
-
-            total += p->info.valor;
-            qtd++;
+    while (p != NULL) {
+        int idx = p->info.categoria - 1; // Converte 1..N para 0..N-1
+        if (idx >= 0 && idx < qtdCategorias) {
+            totais[idx] += p->info.valor;
         }
         p = p->prox;
-        posicao++;
     }
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
 
-    printf("\nQuantidade: %d itens da categoria %s | Total: R$%.2f\n", qtd, categorias[categoria - 1], total);
+    // 3. Exibe o relatório consolidado
+    printf("\n=== RELATORIO POR CATEGORIA ===\n");
+    for (int i = 0; i < qtdCategorias; i++) {
+        printf("%-20s : R$ %8.2f\n", categorias[i], totais[i]);
+    }
 }
 
-// lista por categoria por mes
-void listarPorCategoriaNoMes(const Lista *l, int categoria, int mes, int ano, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+void relatorioCategoriaPorMes(const Lista *l, int ano, const char categorias[][TAM_NOME], int qtdCategorias) {
+    // 1. Cria e zera a matriz (Linhas = Categorias | Colunas = 12 Meses)
+    float matriz[qtdCategorias][12];
+    for (int i = 0; i < qtdCategorias; i++) {
+        for (int m = 0; m < 12; m++) {
+            matriz[i][m] = 0.0f;
+        }
+    }
+
+    // 2. Percorre a lista e soma na célula [categoria][mes] correspondente
     No *p = l->inicio;
-    int posicao = 0;
-    float total = 0;
-    int qtd = 0;
-
-    printf("\n========================================================= LISTA POR CATEGORIA =========================================================\n");
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
-    printf("%*s%7s%*s | %*s%4s%*s | %*s%4s%*s | %*s%6s%*s | %*s%s%*s | %*s%s%*s | %*s%s\n",
-        2, "",
-        "POSICAO",
-        2, "",
-        3, "",
-        "DATA",
-        3, "",
-        7, "",
-        "NOME",
-        7, "",
-        10, "",
-        "RESUMO",
-        10, "",
-        6, "",
-        "CATEGORIA",
-        5, "",
-        5, "",
-        "PAGAMENTO",
-        6, "",
-        3, "",
-        "VALOR"
-    );
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
-
-    while(p != NULL) {
-        if(p->info.categoria == categoria && p->info.data.mes == mes && p->info.data.ano == ano) {
-            printf("%*s%03d%*s | %02d/%02d/%04d | ", 
-            4, "",
-            posicao + 1,
-            4, "",
-            p->info.data.dia,
-            p->info.data.mes,
-            p->info.data.ano
-            );
-
-            imprimirTextoLimpo(p->info.nome, 18);
-            printf(" | ");
-            imprimirTextoLimpo(p->info.resumo, 26);
-            printf(" | ");
-            imprimirTextoLimpo(categorias[p->info.categoria - 1], 20);
-            printf(" | ");
-            imprimirTextoLimpo(tiposPagamentos[p->info.tipoPagamento - 1], 20);
-            printf(" | ");
-
-            printf("%*sR$%6.2f\n", 2, "", p->info.valor);
-
-            total += p->info.valor;
-            qtd++;
+    while (p != NULL) {
+        if (p->info.data.ano == ano) {
+            int lin = p->info.categoria - 1;
+            int col = p->info.data.mes - 1;
+            if (lin >= 0 && lin < qtdCategorias && col >= 0 && col < 12) {
+                matriz[lin][col] += p->info.valor;
+            }
         }
         p = p->prox;
-        posicao++;
     }
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
 
-    printf("\nQuantidade: %d itens da categoria %s | Total: R$%.2f\n", qtd, categorias[categoria - 1], total);
+    // 3. Imprime a tabela cruzada (Categoria x Meses)
+    printf("\n=== RELATORIO CATEGORIA x MES (%d) ===\n", ano);
+    printf("%-16s |", "CATEGORIA");
+    for (int m = 1; m <= 12; m++) {
+        printf("  Mes %02d  |", m);
+    }
+    printf("\n");
+
+    for (int i = 0; i < qtdCategorias; i++) {
+        printf("%-16s |", categorias[i]);
+        for (int m = 0; m < 12; m++) {
+            printf(" %8.2f |", matriz[i][m]);
+        }
+        printf("\n");
+    }
+}
+
+// Retorna um vetor dinâmico alocado com malloc e salva o tamanho encontrado em *qtdEncontrados
+Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncontrados) {
+    *qtdEncontrados = 0;
+
+    // 1ª passada: conta quantos registros passam no filtro
+    No *p = l->inicio;
+    while (p != NULL) {
+        if (p->info.valor >= valorMinimo) {
+            (*qtdEncontrados)++;
+        }
+        p = p->prox;
+    }
+
+    // Se nenhum registro passou no filtro, não aloca memória à toa
+    if (*qtdEncontrados == 0) {
+        return NULL;
+    }
+
+    // Aloca dinamicamente o vetor com o tamanho exato encontrado
+    Registro *vetorFiltrado = (Registro *) malloc((*qtdEncontrados) * sizeof(Registro));
+    if (vetorFiltrado == NULL) {
+        printf("\nErro de alocacao de memoria!\n");
+        *qtdEncontrados = 0;
+        return NULL;
+    }
+
+    // 2ª passada: copia os registros aprovados para dentro do vetor dinâmico
+    p = l->inicio;
+    int idx = 0;
+    while (p != NULL) {
+        if (p->info.valor >= valorMinimo) {
+            vetorFiltrado[idx] = p->info;
+            idx++;
+        }
+        p = p->prox;
+    }
+
+    return vetorFiltrado;
 }
 
 // passa por toda a lista liberando a memória
