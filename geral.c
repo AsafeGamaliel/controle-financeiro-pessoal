@@ -1,3 +1,5 @@
+// Nome: Asafe Gamaliel da Silva --- Matrícula: AQ3045391
+// Nome: Vinícius Pereda --- Matrícula: AQ3046419
 #include "geral.h"
 
 // Limpa os buffer de \n e EOF
@@ -48,7 +50,7 @@ int validarNumeroInteiroNoIntervalo(const char mensagem[], int inicio, int final
         } else if(entrada < inicio || entrada > final) {
             printf("\nNão existe opção com este número. Digite novamente!!!\n");
             ok = -1;
-        } else if(proxChar != '\n') {
+        } else if(proxChar != '\n' && proxChar != '\r') {
             limparBuffer();
             printf("\nOpção digitada tem que ser um número inteiro. Digite novamente!!!\n");
             ok = -1;
@@ -108,7 +110,8 @@ void exibirMenuPrincipal() {
     printf("(6) Remover registros.\n");
     printf("(7) Listar registros por categoria.\n");
     printf("(8) Listar registros por categoria no mês.\n");
-    printf("(9) Listar registros por valor mínimo.\n");
+    printf("(9) Listar o valor maior, menor e média do registro.\n");
+    printf("(10) Listar registros por valor mínimo.\n");
     printf("(0) Sair.\n");
     printf("\nOpção: ");
 }

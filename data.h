@@ -1,4 +1,5 @@
-// asafe e vinicius
+// Nome: Asafe Gamaliel da Silva --- Matrícula: AQ3045391
+// Nome: Vinícius Pereda --- Matrícula: AQ3046419
 #ifndef DATA_H
 #define DATA_H
 

@@ -1,3 +1,5 @@
+// Nome: Asafe Gamaliel da Silva --- Matrícula: AQ3045391
+// Nome: Vinícius Pereda --- Matrícula: AQ3046419
 #ifndef LISTA_H
 #define LISTA_H
 
@@ -42,13 +44,19 @@ void relatorioPorCategoria(const Lista *l, const char categorias[][TAM_NOME], in
 // relatorio das categoria por mes
 void relatorioCategoriaPorMes(const Lista *l, const char categorias[][TAM_NOME], int qtdCategorias);
 
+// vai pegar os valores na main: maior, menor, media, calcula e modificar eles direto da função
+int calcularEstatisticas(const Lista *l, float *maior, float *menor, float *media);
+
 // Retorna um vetor dinâmico alocado com malloc e salva o tamanho encontrado em *qtdEncontrados
 Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncontrados);
 
 // chama a funcao de criar uma lista dinamica, e imprime ela.
 void listarPorValorMinimo (const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
 
-// Libera a memória da lista
-void liberarMemoria(Lista *l);
+// função recursiva para liberar a memoria
+void liberarNosRecursivo(No *p);
+
+// libera a lista, chamando uma funcao recursiva
+void destruirLista(Lista *l);
 
 #endif

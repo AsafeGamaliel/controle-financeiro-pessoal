@@ -1,335 +1,589 @@
 1
+1
+19
+4
+2026
+emprestimo amigo
+devolucao emprestimo carlos
+5
+6
+400.00
+1
+1
+30
+11
+2026
+primeira parcela decimo
+13 salario
+1
+5
+2400.00
+2
+1
+3
+1
+2026
+supermercado dia
+compras do mes
+1
+2
+620.40
+1
+1
+5
+2
+2026
+salario fevereiro
+pagamento mensal empresa
+1
+5
+4500.00
+1
+1
+21
+10
+2026
+freela api
+integracao pagamento
+3
+6
+1400.00
+2
+1
+16
+5
+2026
+tenis corrida
+roupa academia
+6
+4
+320.00
+1
+1
+5
+8
+2026
+salario agosto
+pagamento mensal empresa
+1
+5
+4650.00
+2
+1
+25
+5
+2026
+gasolina aditivada
+viagem curta
+4
+2
+195.00
+1
+1
+11
+9
+2026
+presente pai
+ajuda de custo
+2
+1
+250.00
+1
+1
+22
+5
+2026
+freela app
+ajuste layout mobile
+3
+6
+950.00
+2
+1
+13
+9
+2026
+corte cabelo
+barbearia mensal
+6
+6
+55.00
+1
+1
+20
+12
+2026
+segunda parcela decimo
+13 salario final
+1
+5
+2150.00
+2
+1
+27
+3
+2026
+uber trabalho
+corridas semana
+4
+3
+78.50
+2
+1
+14
+2
+2026
+jantar pizzaria
+saida fim de semana
+5
+3
+135.00
+2
+1
+4
+3
+2026
+atacadao compras
+estoque alimentos
+1
+2
+540.00
+2
+1
+23
+7
+2026
+mercado bairro
+padaria e frios
+1
+1
+65.40
+1
+1
+14
+2
+2026
+presente aniversario
+pix recebido tia
+2
+6
+300.00
+2
+1
+8
+2
+2026
+farmacia drogal
+remedios gripe
+2
+3
+94.80
+1
+1
+5
+5
+2026
+salario maio
+pagamento mensal empresa
+1
+5
+4650.00
+2
+1
+10
+1
+2026
+conta energia
+fatura cpfl janeiro
+7
+6
+185.30
+2
+1
+29
+4
+2026
+almoco executivo
+restaurante centro
+5
+2
+48.00
+1
+1
 5
 1
 2026
-Salario Janeiro
-Pagamento mensal referente ao trabalho
+salario janeiro
+pagamento mensal empresa
 1
 5
-3250.00
+4500.00
 2
+1
+12
+8
+2026
+presente amigo
+livro programacao
+3
+3
+85.00
+1
+1
+5
+9
+2026
+salario setembro
+pagamento mensal empresa
+1
+5
+4800.00
+2
+1
+11
+7
+2026
+boleto condominio
+taxa mensal
+7
+6
+410.00
+2
+1
+10
+12
+2026
+ceia natal
+compras festa
+1
+3
+730.00
+2
+1
+19
+4
+2026
+presente mae
+perfume boticario
+3
+4
+189.90
+2
+1
+14
+10
+2026
+churrascaria
+almoco domingo
+5
+3
+175.00
+2
+1
+22
+2
+2026
+internet fibra
+mensalidade vivo
+7
+6
+119.90
+1
+1
+5
+10
+2026
+salario outubro
+pagamento mensal empresa
+1
+5
+4800.00
+1
+1
+5
+11
+2026
+salario novembro
+pagamento mensal empresa
+1
+5
+4800.00
+1
+1
+5
+6
+2026
+salario junho
+pagamento mensal empresa
+1
+5
+4650.00
+2
+1
+22
+12
+2026
+presente natal
+lembrancas familia
+3
+4
+350.00
+2
+1
+15
+3
+2026
+consulta dentista
+limpeza semestral
+2
+4
+250.00
+2
+1
+24
+8
+2026
+troca oleo
+manutencao preventiva
+4
+3
+240.00
+1
+1
+15
+6
+2026
+adiantamento ferias
+parcela ferias
+1
+5
+1500.00
+2
+1
+20
+6
+2026
+hamburgueria artesanal
+lanche sexta
+5
+6
+92.00
+2
+1
+17
+11
+2026
+compra roupa
+camisetas basicas
+6
+4
+210.00
+1
+1
+20
+1
+2026
+reembolso medico
+devolucao plano saude
+4
+5
+220.50
+2
+1
+18
+1
+2026
+posto shell
+abastecimento carro
+4
+2
+210.00
+2
+1
+7
+5
+2026
+supermercado savegnago
+feira e acougue
+1
+2
+490.75
+1
+1
+25
+2
+2026
+venda teclado
+venda usado olx
+4
+6
+180.00
+2
+1
+6
+4
+2026
+conta agua
+fatura daae abril
+7
+6
+88.20
+1
+1
+5
+3
+2026
+salario marco
+pagamento mensal empresa
+1
+5
+4500.00
+1
+1
+5
+4
+2026
+salario abril
+pagamento mensal empresa
+1
+5
+4650.00
+1
+1
+5
+7
+2026
+salario julho
+pagamento mensal empresa
+1
+5
+4650.00
+1
+1
+28
+7
+2026
+estorno compra
+devolucao loja online
+4
+3
+145.90
+1
+1
+16
+8
+2026
+freela logo
+criacao identidade visual
+3
+6
+600.00
+2
+1
+26
+9
+2026
+supermercado pao acucar
+compras gerais
+1
+2
+580.10
+1
+1
 12
 1
 2026
-Supermercado Semana
-Compras de alimentos e limpeza
+freela site
+landing page cliente
+3
+6
+850.00
 1
-2
-485.90
 1
-20
-2
+18
+3
 2026
-Freelance Site
-Desenvolvimento de pagina institucional
+freela sistema
+manutencao banco de dados
 3
 6
 1200.00
 2
-28
-2
-2026
-Conta de Energia
-Fatura mensal de eletricidade
-10
-5
-195.40
 1
-10
-3
-2026
-Bonus Trimestral
-Premiacao por metas alcancadas
-1
-5
-850.00
-2
-18
-3
-2026
-Restaurante Almoco
-Refeicao durante expediente
-8
-3
-54.80
-1
-25
-1
-2026
-Venda Teclado
-Periferico usado vendido online
-4
+9
 6
-280.00
-2
-3
-2
 2026
-Assinatura Streaming
-Mensalidade servico de filmes e series
-3
-3
-44.90
-1
-14
+exame sangue
+checkup anual
 2
-2026
-Reembolso Viagem
-Devolucao de despesas corporativas
-4
-5
-310.50
 2
-22
-3
-2026
-Combustivel Posto
-Abastecimento completo do veiculo
-7
-2
-220.00
-1
-8
-3
-2026
-Presente Aniversario
-Valor recebido de familiar
-2
-1
-150.00
-2
-15
-1
-2026
-Farmacia Remedios
-Compra de medicamentos de rotina
-5
-2
-89.70
-1
-27
-2
-2026
-Aula Particular
-Reforco ministrado no fim de semana
-3
-6
 160.00
-2
-9
-3
-2026
-Compra Livros
-Livros tecnicos de programacao
-11
-3
-142.00
 1
-19
+2
 1
-2026
-Devolucao Compra
-Estorno de pedido cancelado
-4
-5
-115.30
-2
-24
-2
-2026
-Cinema Lazer
-Ingressos e lanche no fim de semana
-2
 3
-78.00
+salario
 1
-30
-3
-2026
-Consultoria Tecnica
-Atendimento remoto por hora
-3
-6
-450.00
-2
-11
-1
-2026
-Corte de Cabelo
-Servico de barbearia mensal
-9
-1
-40.00
-1
-16
-2
-2026
-Emprestimo Amigo
-Valor devolvido referente a emprestimo
-5
-6
-500.00
-2
-29
-3
-2026
-Internet Fibra
-Mensalidade banda larga residencial
-10
-5
-119.90
-3
 4
 1
-3
-6
-2026
-Reembolso Empresa
-Devolucao de despesas de viagem
-4
-4
-290.40
-2
-27
-9
-2026
-Internet Fibra
-Mensalidade banda larga residencial
-2
-2
-119.90
 1
-6
-4
-2026
-Venda Bicicleta
-Bicicleta usada vendida para conhecido
-3
-3
-520.00
-2
-29
+7
+1
 8
 2026
-Conta de Agua
-Fatura mensal de saneamento
-4
-4
-84.30
-3
-4
 1
-a
-32
-1.5
-3
-b
-13
-5.6
-5
-c
-2019
-2020.98
-2025
-salario
-5 dia util
-1
-5
-a
-0
-2334.45
-3
-1
-29
-2
-2025
-a
-31
-25.6
-25
-presente
-minha tia fez um pix para mim
-2
-6
-100.0
-3
+9
 1
 10
-4
-2025
-devoluvao
-meu amigou pagou o que deve
+1000.00
+1
+5
+2
+1
+5
+1
+2026
+salario janeiro ajustado
+reajuste salarial
+1
+5
+4750.00
+1
+6
+2
+25
+2
+2
+2
+3
+supermercado
+2
 4
 1
-89.76
-3
 2
-29
-2
-2024
-cinema
-Fui assistir bosque selvagem
-2
-2
-87.36
-4
-2
-12
-11
-2022
-aniversario
-Foi uma festa incrivel
-2
-4
-235.46
-4
-2
-28
-2
-2024
-Amazon Prime
-Renovacao da assinatura
-3
-3
-19.99
-3
-4
-5
-salario
-6
-salario
 7
 2
-2
-12
-2026
-vale
-testando para achar erros
-4
-4
-87.6
 8
-1
-3
-4
 2026
-teste
-um novo teste de saida
 2
-3
-23.54
-3
-4
 9
 2
 10
+300.00
+2
+5
+2
 1
 3
-4
-11
-12
-13
+1
 2026
-14
-2026
+supermercado dia ajustado
+compras mes atualizada
+1
+2
+650.00
+2
+6
+2
+27
 0

@@ -1,3 +1,5 @@
+// Nome: Asafe Gamaliel da Silva --- Matrícula: AQ3045391
+// Nome: Vinícius Pereda --- Matrícula: AQ3046419
 #include "lista.h"
 
 // adiciona registro
@@ -31,7 +33,6 @@ int inserirOrdenadoPorData(Lista *l, const Registro *r) {
             while(aux->prox != NULL && !isDataNovaMenor(aux->prox->info.data, novo->info.data)) {
                 aux = aux->prox;
             }
-            novo->info.posicao = aux->prox->info.posicao;
             novo->prox = aux->prox;
             aux->prox = novo;
         }
@@ -325,6 +326,41 @@ void relatorioCategoriaPorMes(const Lista *l, const char categorias[][TAM_NOME],
     printf(" %9.2f |\n", totalGeral);
 }
 
+// vai pegar os valores na main: maior, menor, media, calcula e modificar eles direto da função
+int calcularEstatisticas(const Lista *l, float *maior, float *menor, float *media) {
+    if (l == NULL || l->inicio == NULL) {
+        *maior = 0.0f;
+        *menor = 0.0f;
+        *media = 0.0f;
+        return 0;
+    }
+
+    No *p = l->inicio;
+    
+    *maior = p->info.valor;
+    *menor = p->info.valor;
+    
+    float soma = 0.0f;
+    int qtd = 0;
+
+    while (p != NULL) {
+        if (p->info.valor > *maior) {
+            *maior = p->info.valor;
+        }
+        if (p->info.valor < *menor) {
+            *menor = p->info.valor;
+        }
+        soma += p->info.valor;
+        qtd++;
+        p = p->prox;
+    }
+
+    if(qtd != 0) {
+        *media = soma / qtd;
+    }
+    return 1; // Retorna 1 (verdadeiro) indicando sucesso
+}
+
 // Retorna um vetor dinâmico alocado com malloc e salva o tamanho encontrado em *qtdEncontrados
 Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncontrados) {
     *qtdEncontrados = 0;
@@ -381,14 +417,21 @@ void listarPorValorMinimo (const Lista *l, const char categorias[][TAM_NOME], co
     }
 }
 
-// passa por toda a lista liberando a memória
-void liberarMemoria(Lista *l) {
-    No *p = l->inicio;
-    while(p != NULL) {
-        No *prox = p->prox;
-        free(p);
-        p = prox;
+// Função recursiva para liberar a memoria
+void liberarNosRecursivo(No *p) {
+    if (p == NULL) {
+        return;
     }
-    l->inicio = NULL;
-    l->tam = 0;
+
+    liberarNosRecursivo(p->prox);
+    free(p);
+}
+
+//  libera a Lista
+void destruirLista(Lista *l) {
+    if (l != NULL) {
+        liberarNosRecursivo(l->inicio);
+        l->inicio = NULL;
+        l->tam = 0;
+    }
 }

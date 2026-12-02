@@ -1,3 +1,5 @@
+// Nome: Asafe Gamaliel da Silva --- Matrícula: AQ3045391
+// Nome: Vinícius Pereda --- Matrícula: AQ3046419
 #include "lista.h"
 
 int main(void) {
@@ -9,9 +11,12 @@ int main(void) {
     const char tiposPagamentos[][TAM_NOME] = TIPOS_PAGAMENTOS;
 
     int opcao;
+
     Lista *l;
     char categorias[][TAM_NOME] = {};
     int qtdCategoria = 0;
+
+    float maior, menor, media;
 
     do {
         opcao = validarNumeroInteiroNoIntervalo("\nExibir menu para [1 - ENTRADA | 2 - SAIDA | 0 - SAIR]: ", 0, 2, 0, NULL);
@@ -26,7 +31,7 @@ int main(void) {
         }
         
         if(opcao != 0) {
-            opcao = validarNumeroInteiroNoIntervalo("", 0, 9, 1, NULL);
+            opcao = validarNumeroInteiroNoIntervalo("", 0, 10, 1, NULL);
         }
         
         switch (opcao)
@@ -64,6 +69,16 @@ int main(void) {
                 relatorioCategoriaPorMes(l, categorias, qtdCategoria);
                 break;
             case 9:
+                if (calcularEstatisticas(l, &maior, &menor, &media)) {
+                    printf("\n=== ESTATISTICAS ===\n");
+                    printf("Maior valor: R$ %.2f\n", maior);
+                    printf("Menor valor: R$ %.2f\n", menor);
+                    printf("Media:       R$ %.2f\n", media);
+                } else {
+                    printf("\nNao ha registros cadastrados para calcular estatisticas.\n");
+                }
+                break;
+            case 10:
                 listarPorValorMinimo(l, categorias, tiposPagamentos);
                 break;
             case 0:
@@ -75,8 +90,8 @@ int main(void) {
         }
     } while(opcao != 0);
 
-    liberarMemoria(&entradas);
-    liberarMemoria(&saidas);
+    destruirLista(&entradas);
+    destruirLista(&saidas);
 
     return 0;
 }
