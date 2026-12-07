@@ -11,6 +11,16 @@ void limparBuffer() {
     }
 }
 
+void imprimirCategorias() {
+    int categorias[][40] = CATEGORIAS_ENTRADAS;
+
+    printf("Categorias: ");
+
+    for(int i = 0; i < QTD_CATEGORIAS_ENTRADAS; i++) {
+        printf("%d - %s\n", i + 1, categorias[i]);
+    }
+}
+
 // adiciona as string em minusculo
 void lerStringMinuscula(char *destino, int tamanho) {
     if (fgets(destino, tamanho, stdin) != NULL) {

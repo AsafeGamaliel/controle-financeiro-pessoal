@@ -1,8 +1,22 @@
 // Nome: Asafe Gamaliel da Silva --- Matrícula: AQ3045391
 // Nome: Vinícius Pereda --- Matrícula: AQ3046419
-#include "lista.h"
+#include "listaPlanilha.h"
 
 int main(void) {
+    ListaPlanilhas financas = {NULL, 0};
+
+    Registro registrosInicial[] = {
+        {1, {1, 1, 2026}, "produto 1", "descrição produto 1", 1, 1, 1.1},
+        {2, {2, 1, 2026}, "produto 2", "descrição produto 2", 1, 1, 1.2},
+        {3, {3, 1, 2026}, "produto 3", "descrição produto 3", 1, 1, 1.3},
+    };
+
+    // vou ter que mudar tudo kkkk
+
+    for(int i = 0; i < 3; i++) {
+        inicializarPlanilha(&financas, registrosInicial[i]);
+    }
+
     Lista entradas = {NULL, 0};
     Lista saidas = {NULL, 0};
 
