@@ -28,8 +28,8 @@ void lerStringMinuscula(char *destino, int tamanho);
 // copia as string de um vetor de string para outro
 void copiarCategorias(char destino[][TAM_NOME], const char origem[][TAM_NOME], int qtd);
 
-// pedi um número com a mensagem, valida se é inteiro dentro do intervalo e retorna o valor
-int validarNumeroInteiroNoIntervalo(const char mensagem[], int inicio, int final, int opcaoMenu, const char opcoes[][TAM_NOME]);
+// valida se o número digitado é um inteiro e repetir ate digitar um numero inteiro.
+int repetirAteDigitarNumeroInteiro(const char mensagem[]);
 
 // valida se o número digitado é um float
 float validarNumeroFloat(const char mensagem[]);
@@ -37,8 +37,8 @@ float validarNumeroFloat(const char mensagem[]);
 // escolhe qual menu exibir
 void exibirMenu(const char mensagem[], int opcao, const char opcoes[][TAM_NOME], int qtdOpcoes);
 
-// Exibir menu principal
-void exibirMenuPrincipal();
+// retorna a mensagem do menu
+char *obterMensagemMenuPrincipal();
 
 // Exibe um menu de opções: categorias (entrada/saida) e tipo de pagamento
 void exibirMenuOpcoes(const char mensagem[], const char opcoes[][TAM_NOME], int qtdOpcoes);

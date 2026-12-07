@@ -9,19 +9,25 @@ typedef struct {
     int tam;
 } ListaPlanilhas;
 
-// inicializa a planilha com variaveis pré criadas
-void inicializarPlanilha(ListaPlanilhas *lp, Registro r);
-
-// retorna a planilha anual
-NoPlanilha *buscarPlanilha(ListaPlanilhas *lp, int ano);
-
-// adiciona planilha
-void adicionarPlanilha(ListaPlanilhas *lp, int ano);
+// cria uma planilha e inicializar os meses
+Planilha criarPlanilha(int ano);
 
 // insere planilha em ordenado por ano
 int inserirPlanilhaOrdenadaPorAno(ListaPlanilhas *lp, const Planilha *anual);
 
-// cria uma planilha e inicializar os meses
-Planilha criarPlanilha(int ano);
+// adiciona planilha
+void adicionarPlanilha(ListaPlanilhas *lp, int ano);
+
+// retorna a planilha anual
+NoPlanilha *buscarPlanilha(ListaPlanilhas *lp, int ano);
+
+// inicializa a planilha com variaveis pré criadas
+void inicializarPlanilha(ListaPlanilhas *lp, Registro r);
+
+// adicionar registro na planilha
+void adicionarRegistroNaPlanilha(ListaPlanilhas *lp);
+
+// libera a memória da planilha
+void liberarPlanilha(ListaPlanilhas *lp);
 
 #endif

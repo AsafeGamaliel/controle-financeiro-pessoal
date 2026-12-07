@@ -17,9 +17,9 @@ typedef struct {
 } Registro;
 
 // Cria, valida e retorna um registro
-Registro criarRegistro(const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME], int qtdCategorias, int qtdTiposPagamento);
+Registro criarRegistro();
 
 // Imprimir registro 
-void imprimirRegistro(const Registro r, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
+void imprimirRegistro(const Registro r);
 
 #endif

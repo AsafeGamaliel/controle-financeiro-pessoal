@@ -3,7 +3,7 @@
 #include "registro.h"
 
 // Valida os dados, cria um registro e o retorna
-Registro criarRegistro(const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME], int qtdCategorias, int qtdTiposPagamentos) {
+Registro criarRegistro() {
     Registro r;
     int posicao;
     Data data;
@@ -19,7 +19,7 @@ Registro criarRegistro(const char categorias[][TAM_NOME], const char tiposPagame
     posicao = -1;
 
     // Cria uma data
-    data = criarData(); 
+    // data = criarData(); 
 
     // pega o nome do registro
     printf("\nDigite o nome do registro: ");
@@ -30,31 +30,33 @@ Registro criarRegistro(const char categorias[][TAM_NOME], const char tiposPagame
     lerStringMinuscula(resumo, TAM_RESUMO);
 
     // pega a categoria do registro
-    categoria = validarNumeroInteiroNoIntervalo("Categoria", 1, qtdCategorias, 2, categorias);
+    categoria = repetirAteDigitarNumeroInteiro("Digite uma categoria: ");
 
     // pega o tipo de pagamento do registro
-    tipoPagamento = validarNumeroInteiroNoIntervalo("Formas de pagamento", 1, qtdTiposPagamentos, 2, tiposPagamentos);
+    tipoPagamento = repetirAteDigitarNumeroInteiro("Digite um método de pagamento: ");
 
     // pega o valor do registro
     valor = validarNumeroFloat("Digite o valor do registro: R$");
 
     r.posicao = posicao;
-    r.data.dia = data.dia;
-    r.data.mes = data.mes;
-    r.data.ano = data.ano;
+    r.data.dia = 1;
+    r.data.mes = 1;
+    r.data.ano = 1;
     strcpy(r.nome, nome);
     strcpy(r.resumo, resumo);
     r.categoria = categoria;
     r.tipoPagamento = tipoPagamento;
     r.valor = valor;
 
-    imprimirRegistro(r, categorias, tiposPagamentos);
+    imprimirRegistro(r);
 
     return r;
 }
 
 // Imprimir registro 
-void imprimirRegistro(const Registro r, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+void imprimirRegistro(const Registro r) {
+    const char categorias[][TAM_NOME] = CATEGORIAS_ENTRADAS;
+    const char tiposPagamentos[][TAM_NOME] = TIPOS_PAGAMENTOS;
     printf("\n-----------------------------------------\n");
     printf("\nPOSICAO: %d\nDATA: %02d/%02d/%04d\nNOME: %s\nRESUMO: %s\nCATEGORIA: %s\nTIPO DE PAGAMENTO: %s\nVALOR: R$%.2f\n", r.posicao, r.data.dia, r.data.mes, r.data.ano, r.nome, r.resumo, categorias[r.categoria - 1], tiposPagamentos[r.tipoPagamento - 1], r.valor);
     printf("\n-----------------------------------------\n");

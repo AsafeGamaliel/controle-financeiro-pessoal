@@ -3,13 +3,13 @@
 #include "lista.h"
 
 // adiciona registro
-void adicionarRegistro(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME], int qtdCategorias, int qtdTiposPagamentos) {
-    Registro r = criarRegistro(categorias, tiposPagamentos, qtdCategorias, qtdTiposPagamentos);
+void adicionarRegistro(Lista *l) {
+    Registro r = criarRegistro();
     int ok = inserirOrdenadoPorData(l, &r);
 
     if(ok) {
         printf("\nRegistrada com sucesso.\n");
-        imprimirRegistro(r, categorias, tiposPagamentos);
+        imprimirRegistro(r);
     } else {
         printf("\nNão foi possivel registrar a entrada.\n");
     }
@@ -54,7 +54,7 @@ int inserirOrdenadoPorData(Lista *l, const Registro *r) {
 }
 
 // Buscar registro por nome
-No *buscarPorNome(const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+No *buscarPorNome(const Lista *l) {
     No *p = l->inicio;
     No *achou = NULL;
     char nome[TAM_NOME];
@@ -70,7 +70,7 @@ No *buscarPorNome(const Lista *l, const char categorias[][TAM_NOME], const char 
     }
 
     if(achou != NULL) {
-        imprimirRegistro(achou->info, categorias, tiposPagamentos);
+        imprimirRegistro(achou->info);
     } else {
         printf("\nNão existe nenhum registro com o nome %s em sua lista.\n", nome);
     }
@@ -79,7 +79,7 @@ No *buscarPorNome(const Lista *l, const char categorias[][TAM_NOME], const char 
 }
 
 // Buscar registro por posicao
-No *buscarPorPosicao(const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+No *buscarPorPosicao(const Lista *l) {
     int posicao = validarNumeroInteiroNoIntervalo("\nDigite a posição buscada: ", 1, l->tam, 0, NULL);
 
     No *p = l->inicio;
@@ -93,7 +93,7 @@ No *buscarPorPosicao(const Lista *l, const char categorias[][TAM_NOME], const ch
     }
 
     if(achou != NULL) {
-        imprimirRegistro(achou->info, categorias, tiposPagamentos);
+        imprimirRegistro(achou->info);
     } else {
         printf("\nNão existe a posição %d na lista.\n", posicao);
     }
@@ -102,14 +102,14 @@ No *buscarPorPosicao(const Lista *l, const char categorias[][TAM_NOME], const ch
 }
 
 // Alterar registro por nome ou posicao
-void alterarRegistro(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME], int qtdCategorias, int qtdTiposPagamentos) {
+void alterarRegistro(Lista *l) {
     No *p;
     int opcaoBusca = validarNumeroInteiroNoIntervalo("\nDeseja alterar o registro por [1 - NOME | 2 - POSICAO]: ", 1, 2, 0, NULL);
 
     if(opcaoBusca == 1) {
-        p = buscarPorNome(l, categorias, tiposPagamentos);
+        p = buscarPorNome(l);
     } else {
-        p = buscarPorPosicao(l, categorias, tiposPagamentos);
+        p = buscarPorPosicao(l);
     }
 
     if(p == NULL) {
@@ -130,8 +130,8 @@ void alterarRegistro(Lista *l, const char categorias[][TAM_NOME], const char tip
     lerStringMinuscula(resumo, TAM_RESUMO);
     strcpy(p->info.resumo, resumo);
 
-    p->info.categoria = validarNumeroInteiroNoIntervalo("Categoria", 1, qtdCategorias, 2, categorias);
-    p->info.tipoPagamento = validarNumeroInteiroNoIntervalo("Formas de pagamento", 1, qtdTiposPagamentos, 2, tiposPagamentos);
+    p->info.categoria = validarNumeroInteiroNoIntervalo("Dite a categoria: ");
+    p->info.tipoPagamento = validarNumeroInteiroNoIntervalo("Digite a Formas de pagamento: ");
     p->info.valor = validarNumeroFloat("Digite o valor do registro: R$");
 
     // imprimirRegistro(p->info, categorias, tiposPagamentos);
@@ -142,11 +142,11 @@ void alterarRegistro(Lista *l, const char categorias[][TAM_NOME], const char tip
 }
 
 // decide se vai remover por nome ou posicao
-void removerRegistro(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+void removerRegistro(Lista *l) {
     int opcaoBusca = validarNumeroInteiroNoIntervalo("Deseja remover o registro por [1 - NOME | 2 - POSICAO]: ", 1, 2, 0, NULL);
 
     if(opcaoBusca == 1) {
-        removerRegistroPorNome(l, categorias, tiposPagamentos);
+        removerRegistroPorNome(l);
     } else {
         int posicao = validarNumeroInteiroNoIntervalo("Digite a posição para remover: ", 1, l->tam, 0, NULL);
         removerRegistroPorPosicao(l, posicao);
@@ -155,8 +155,8 @@ void removerRegistro(Lista *l, const char categorias[][TAM_NOME], const char tip
 }
 
 // Remover registro por nome
-void removerRegistroPorNome(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
-    No *p = buscarPorNome(l, categorias, tiposPagamentos);
+void removerRegistroPorNome(Lista *l) {
+    No *p = buscarPorNome(l);
 
     if(p == NULL) {
         printf("\nPosicao invalida");
@@ -191,9 +191,11 @@ void removerRegistroPorPosicao(Lista *l, int posicao) {
 }
 
 // lista todos os registros em ordem de insersão
-void listarRegistro(const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+void listarRegistro(const Lista *l) {
     No *p = l->inicio;
     int posicao = 0;
+    const char categorias[][TAM_NOME] = CATEGORIAS_ENTRADAS;
+    const char tiposPagamentos[][TAM_NOME] = TIPOS_PAGAMENTOS;
 
     printf("\n=================================================== LISTA DOS REGISTROS FINANCEIROS ===================================================\n");
     printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
@@ -398,7 +400,7 @@ Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncon
 }
 
 // chama a funcao de criar uma lista dinamica, e imprime ela.
-void listarPorValorMinimo (const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]) {
+void listarPorValorMinimo (const Lista *l) {
     float min = validarNumeroFloat("Digite o valor minimo para filtrar: R$");
     int qtdFiltrados = 0;
 
@@ -409,7 +411,7 @@ void listarPorValorMinimo (const Lista *l, const char categorias[][TAM_NOME], co
     } else {
         printf("\nForam encontrados %d registros:\n", qtdFiltrados);
         for (int i = 0; i < qtdFiltrados; i++) {
-            imprimirRegistro(resultados[i], categorias, tiposPagamentos);
+            imprimirRegistro(resultados[i]);
         }
 
         free(resultados);
@@ -417,21 +419,19 @@ void listarPorValorMinimo (const Lista *l, const char categorias[][TAM_NOME], co
     }
 }
 
-// Função recursiva para liberar a memoria
-void liberarNosRecursivo(No *p) {
-    if (p == NULL) {
+//  libera a Lista
+void liberarLista(Lista *l) {
+    if (l == NULL) {
         return;
     }
 
-    liberarNosRecursivo(p->prox);
-    free(p);
-}
-
-//  libera a Lista
-void destruirLista(Lista *l) {
-    if (l != NULL) {
-        liberarNosRecursivo(l->inicio);
-        l->inicio = NULL;
-        l->tam = 0;
+    No *atual = l->inicio;
+    while (atual != NULL) {
+        No *prox = atual->prox;
+        free(atual);
+        atual = prox;
     }
+
+    l->inicio = NULL;
+    l->tam = 0;
 }

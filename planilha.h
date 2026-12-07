@@ -7,7 +7,7 @@
 typedef struct 
 {
     int ano;
-    Lista planilhasAnuais[12];
+    Lista meses[12];
 } Planilha;
 
 

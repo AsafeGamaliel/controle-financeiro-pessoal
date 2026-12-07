@@ -12,7 +12,7 @@ typedef struct {
 } Lista;
 
 // adiciona entrada
-void adicionarRegistro(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME], int qtdCategorias, int qtdTiposPagamentos);
+void adicionarRegistro(Lista *l);
 
 // Insere um nó ordenado por data
 int inserirOrdenadoPorData(Lista *l, const Registro *r);
@@ -53,10 +53,7 @@ Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncon
 // chama a funcao de criar uma lista dinamica, e imprime ela.
 void listarPorValorMinimo (const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
 
-// função recursiva para liberar a memoria
-void liberarNosRecursivo(No *p);
-
 // libera a lista, chamando uma funcao recursiva
-void destruirLista(Lista *l);
+void liberarLista(Lista *l);
 
 #endif

@@ -12,7 +12,7 @@ void limparBuffer() {
 }
 
 void imprimirCategorias() {
-    int categorias[][40] = CATEGORIAS_ENTRADAS;
+    char categorias[][40] = CATEGORIAS_ENTRADAS;
 
     printf("Categorias: ");
 
@@ -39,27 +39,19 @@ void copiarCategorias(char destino[][TAM_NOME], const char origem[][TAM_NOME], i
     }
 }
 
-// valida se o número digitado é um inteiro dentro de um intervalo, e escolhe uma mensagem ou menu para mostrar caso erre o menu.
-int validarNumeroInteiroNoIntervalo(const char mensagem[], int inicio, int final, int opcaoMenu, const char opcoes[][TAM_NOME]) {
+// valida se o número digitado é um inteiro e repetir ate digitar um numero inteiro.
+int repetirAteDigitarNumeroInteiro(const char mensagem[]) {
     int ok = 2;
     int entrada;
     char proxChar;
     
     do {
-        if(opcaoMenu) {
-            exibirMenu(mensagem, opcaoMenu, opcoes, final);
-        } else {
-            printf("%s", mensagem);
-        }
-    
+        printf("%s", mensagem);
         ok = scanf("%d%c", &entrada, &proxChar);
 
         if(ok != 2) { 
             limparBuffer(); 
             printf("\nOpção digita tem que ser um número. Digite novamente!!!\n");
-        } else if(entrada < inicio || entrada > final) {
-            printf("\nNão existe opção com este número. Digite novamente!!!\n");
-            ok = -1;
         } else if(proxChar != '\n' && proxChar != '\r') {
             limparBuffer();
             printf("\nOpção digitada tem que ser um número inteiro. Digite novamente!!!\n");
@@ -109,21 +101,9 @@ void exibirMenu(const char mensagem[], int opcao, const char opcoes[][TAM_NOME],
     }
 }
 
-// exibe o menu principal
-void exibirMenuPrincipal() {
-    printf("\n========= MENU PRINCIPAL =========\n\n");
-    printf("(1) Adicionar registro.\n");
-    printf("(2) Listar registros.\n");
-    printf("(3) Buscar registros por nome.\n");
-    printf("(4) Buscar registros por posicao.\n");
-    printf("(5) Alterar registros.\n");
-    printf("(6) Remover registros.\n");
-    printf("(7) Listar registros por categoria.\n");
-    printf("(8) Listar registros por categoria no mês.\n");
-    printf("(9) Listar o valor maior, menor e média do registro.\n");
-    printf("(10) Listar registros por valor mínimo.\n");
-    printf("(0) Sair.\n");
-    printf("\nOpção: ");
+// retorna a mensagem do menu
+char *obterMensagemMenuPrincipal() {
+    return "\n========= MENU PRINCIPAL =========\n\n(1) Adicionar registro.\n";
 }
 
 // Exibe um menu de opções: categorias (entrada ou saida) ou tipo de pagamento
