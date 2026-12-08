@@ -21,7 +21,4 @@ int isAnoBissexto(int ano);
 // Validar dia e retornar ele (dias no mês e ano bissexto para fevereiro)
 int validarDia(int dia, int mes, int ano);
 
-// Compara se a data nova veio antes que a anterior
-int isDataNovaMenor(Data dataAnterior, Data dataNova);
-
 #endif

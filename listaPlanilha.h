@@ -9,9 +9,6 @@ typedef struct {
     int tam;
 } ListaPlanilhas;
 
-// cria uma planilha e inicializar os meses
-Planilha criarPlanilha(int ano);
-
 // insere planilha em ordenado por ano
 int inserirPlanilhaOrdenadaPorAno(ListaPlanilhas *lp, const Planilha *anual);
 
@@ -19,7 +16,7 @@ int inserirPlanilhaOrdenadaPorAno(ListaPlanilhas *lp, const Planilha *anual);
 void adicionarPlanilha(ListaPlanilhas *lp, int ano);
 
 // retorna a planilha anual
-NoPlanilha *buscarPlanilha(ListaPlanilhas *lp, int ano);
+NoPlanilha *buscarPlanilhaPorAno(ListaPlanilhas *lp, int ano);
 
 // inicializa a planilha com variaveis pré criadas
 void inicializarPlanilha(ListaPlanilhas *lp, Registro r);

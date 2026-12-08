@@ -10,5 +10,8 @@ typedef struct
     Lista meses[12];
 } Planilha;
 
+// cria uma planilha e inicializar os meses
+Planilha criarPlanilha(int ano);
+
 
 #endif

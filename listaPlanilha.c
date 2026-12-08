@@ -1,19 +1,5 @@
 #include "listaPlanilha.h"
 
-// cria uma planilha e inicializar os meses
-Planilha criarPlanilha(int ano) {
-    Planilha anual; 
-
-    anual.ano = ano;
-
-    for(int i = 0; i < 12; i++) {
-        anual.meses[i].inicio = NULL;
-        anual.meses[i].tam = 0;
-    }
-
-    return anual;
-}
-
 // insere planilha em ordenado por ano
 int inserirPlanilhaOrdenadaPorAno(ListaPlanilhas *lp, const Planilha *anual) {
     NoPlanilha *novaPlanilha = (NoPlanilha *) malloc(sizeof(NoPlanilha));
@@ -29,7 +15,7 @@ int inserirPlanilhaOrdenadaPorAno(ListaPlanilhas *lp, const Planilha *anual) {
         } else {
             NoPlanilha *pp = lp->inicio;
 
-            while(pp->prox != NULL && pp->prox->info.ano < novaPlanilha->info.ano) {
+            while(pp->prox != NULL && pp->prox->info.ano <= novaPlanilha->info.ano) {
                 pp = pp->prox;
             }
 
@@ -56,7 +42,7 @@ void adicionarPlanilha(ListaPlanilhas *lp, int ano) {
 }
 
 // retorna a planilha anual
-NoPlanilha *buscarPlanilha(ListaPlanilhas *lp, int ano) {
+NoPlanilha *buscarPlanilhaPorAno(ListaPlanilhas *lp, int ano) {
     NoPlanilha *pp = lp->inicio;
     NoPlanilha *achou = NULL;
 
@@ -72,61 +58,63 @@ NoPlanilha *buscarPlanilha(ListaPlanilhas *lp, int ano) {
 
 // inicializa a planilha com variaveis pré criadas
 void inicializarPlanilha(ListaPlanilhas *lp, Registro r) {
-    NoPlanilha *planilha = buscarPlanilha(lp, r.data.ano);
+    NoPlanilha *planilha = buscarPlanilhaPorAno(lp, r.data.ano);
 
     if(planilha == NULL) {
         adicionarPlanilha(lp, r.data.ano);
-        planilha = buscarPlanilha(lp, r.data.ano);
+        planilha = buscarPlanilhaPorAno(lp, r.data.ano);
     }
 
     Lista mensal = planilha->info.meses[r.data.mes];
 
-    int ok = inserirOrdenadoPorData(&mensal, &r);
+    int ok = inserirRegistroOrdenadoPorDia(&mensal, &r);
     if(ok) {
         printf("\nRegistrada com sucesso.\n");
     } else {
         printf("\nNão foi possivel registrar.\n");
     }
-
-    const char categoriasEntradas[][TAM_NOME] = CATEGORIAS_ENTRADAS;
-    const char tiposPagamentos[][TAM_NOME] = TIPOS_PAGAMENTOS;
-
-    listarRegistro(&mensal, categoriasEntradas, tiposPagamentos);
 }
 
 // adicionar registro na planilha
 void adicionarRegistroNaPlanilha(ListaPlanilhas *lp) {
-    int ano = repetirAteDigitarNumeroInteiro("Digite o ano: ");
-    NoPlanilha *planilha = buscarPlanilha(lp, ano);
+    int ano;
+    do {
+        ano = repetirAteDigitarNumeroInteiro("Digite o ano: ");
+
+        if(ano < 1) {
+            printf("\nAno não pode ser 0 ou negativo! Digite novamente o ano!\n");
+        }
+    } while(ano < 1);
+
+    NoPlanilha *planilha = buscarPlanilhaPorAno(lp, ano);
 
     if(planilha == NULL) {
         adicionarPlanilha(lp, ano);
-        planilha = buscarPlanilha(lp, ano);
+        planilha = buscarPlanilhaPorAno(lp, ano);
     }
 
     int mes;
     do {
         mes = repetirAteDigitarNumeroInteiro("Digite o mês: ");
         if(mes < 1 || mes > 12) {
-            printf("Não existe mês: %d. Digite novamente o mês!\n");
+            printf("Não existe mês: %d. Digite novamente o mês!\n", mes);
         }
     } while(mes < 1 || mes > 12);
 
-    Lista mensal = planilha->info.meses[mes];
+    Lista mensal = planilha->info.meses[mes - 1];
 
-    adicionarRegistro(&mensal);
+    int dia;
+    do {
+        dia = repetirAteDigitarNumeroInteiro("Digite o dia: ");
+        dia = validarDia(dia, mes, ano);
 
-    // int ok = inserirOrdenadoPorData(&mensal, &r);
-    // if(ok) {
-    //     printf("\nRegistrada com sucesso.\n");
-    // } else {
-    //     printf("\nNão foi possivel registrar.\n");
-    // }
+        if(dia == -1) {
+            printf("\nDia fora dos dias possiveis do %d mês. Digite um dia que exista no mês.\n", mes);
+        }
+    } while(dia == -1);
 
-    // const char categoriasEntradas[][TAM_NOME] = CATEGORIAS_ENTRADAS;
-    // const char tiposPagamentos[][TAM_NOME] = TIPOS_PAGAMENTOS;
-
-    // listarRegistro(&mensal, categoriasEntradas, tiposPagamentos);
+    Data data = {dia, mes, ano};
+    adicionarRegistro(&mensal, data);
 }
 
 

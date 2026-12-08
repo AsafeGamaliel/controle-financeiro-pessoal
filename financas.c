@@ -11,12 +11,14 @@ int main(void) {
         {3, {3, 1, 2026}, "produto 3", "descrição produto 3", 1, 1, 1.3},
     };
 
+    // TODO: precisa validar entradas, se algo estiver errado, pedir para concertar ou simplesmente pular
+    // TODO: pensei em algo, vai ser na leitura e conversão para variaveis de entrada que eu vou validar os valores
     for(int i = 0; i < 3; i++) {
         inicializarPlanilha(&financas, registrosInicial[i]);
     }
 
     int opcao;
-    int ok;
+    // int ok;
     // float maior, menor, media;
 
     do {

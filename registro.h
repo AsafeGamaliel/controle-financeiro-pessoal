@@ -5,14 +5,17 @@
 
 #include "data.h"
 
-// estrutura pra registrar a entrada/saida do dinheiro
+// estrutura para cada registro:
+// tipo de transação: entrada, parcelado, conta fixa e gasto variado
+// categoria: salario, presente, saude
+// metodo de pagamento: pix, debito, dinheiro
 typedef struct {
-    int posicao;
-    Data data;
+    int tipoTransacao; 
+    Data data; 
     char nome[TAM_NOME]; 
-    char resumo[TAM_RESUMO]; 
-    int categoria; 
-    int tipoPagamento;
+    char descricao[TAM_DESCRICAO]; 
+    int categoria;  
+    int metodoPagamento;
     float valor;
 } Registro;
 

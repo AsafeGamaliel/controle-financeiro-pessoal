@@ -7,41 +7,42 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <errno.h>
+#include <limits.h>
+
+
+// Apenas declara que esses vetores existem em algum lugar do projeto
+extern const char* TIPOS_TRANSACOES[];
+extern const char* CATEGORIAS_ENTRADAS[];
+extern const char* CATEGORIAS_SAIDAS[];
+extern const char* METODOS_PAGAMENTOS[];
+
+// Se você usa macros de quantidade, defina os números fixos ou constantes aqui:
+extern const int QTD_TIPOS_TRANSACOES;
+extern const int QTD_CATEGORIAS_ENTRADAS;
+extern const int QTD_CATEGORIAS_SAIDAS;
+extern const int QTD_METODOS_PAGAMENTOS;
 
 #define TAM_NOME 40
-#define TAM_RESUMO 160
-
-#define CATEGORIAS_ENTRADAS {"salario", "presente", "freelancer", "devolucao", "emprestimo"}
-#define CATEGORIAS_SAIDAS {"mercado", "saude", "presente", "transporte", "restaurante", "necessidade", "boleto"}
-#define TIPOS_PAGAMENTOS {"dinheiro", "debito", "credito a vista", "credito parcelado", "deposito", "pix"}
-
-#define QTD_CATEGORIAS_ENTRADAS 5
-#define QTD_CATEGORIAS_SAIDAS 7
-#define QTD_TIPOS_PAGAMENTOS 6
+#define TAM_DESCRICAO 160
 
 // Limpa os buffer de \n e EOF
 void limparBuffer();
 
-// adiciona as string em minusculo
-void lerStringMinuscula(char *destino, int tamanho);
-
-// copia as string de um vetor de string para outro
-void copiarCategorias(char destino[][TAM_NOME], const char origem[][TAM_NOME], int qtd);
+//  diminui o texto, remove os acentos e valida se tem ao menos 3 letras
+void lerNomeLimpo(const char mensagem[], char destino[], int tamanho_max);
 
 // valida se o número digitado é um inteiro e repetir ate digitar um numero inteiro.
 int repetirAteDigitarNumeroInteiro(const char mensagem[]);
 
-// valida se o número digitado é um float
-float validarNumeroFloat(const char mensagem[]);
-
-// escolhe qual menu exibir
-void exibirMenu(const char mensagem[], int opcao, const char opcoes[][TAM_NOME], int qtdOpcoes);
+// valida se o número digitado é um float e repete ate digitar um numero float
+float repetirAteDigitarNumeroFloat(const char mensagem[]);
 
 // retorna a mensagem do menu
 char *obterMensagemMenuPrincipal();
 
-// Exibe um menu de opções: categorias (entrada/saida) e tipo de pagamento
-void exibirMenuOpcoes(const char mensagem[], const char opcoes[][TAM_NOME], int qtdOpcoes);
+// retorna uma mensagem com as opções em forma de menu
+char* criarMensagemMenu(const char* titulo, const char *opcoes[], int qtd_opcoes);
 
 // Deixa string mais compacto e formatadas na impressão
 void imprimirTextoLimpo(const char *texto, int limite);

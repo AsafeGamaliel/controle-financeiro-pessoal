@@ -9,34 +9,27 @@
 typedef struct {
     No *inicio;
     int tam;
+    int mes;
+    int ano;
 } Lista;
 
+// Insere um nó de registro ordenado por data
+int inserirRegistroOrdenadoPorDia(Lista *lr, const Registro *r);
+
 // adiciona entrada
-void adicionarRegistro(Lista *l);
+void adicionarRegistro(Lista *l, Data data);
 
-// Insere um nó ordenado por data
-int inserirOrdenadoPorData(Lista *l, const Registro *r);
-
-// Lista os registros na tela 
-void listarRegistro(const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
+// Listar os registros por ordem de tipos de transação
+void listarRegistroPorTipoTransacao(Lista *l);
 
 // Buscar registro por nome
-No *buscarPorNome(const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
-
-// Buscar registro por posição
-No *buscarPorPosicao(const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
+No *buscarPorNome(const Lista *l);
 
 // Alterar registro por nome ou posicao
-void alterarRegistro(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME], int qtdCategorias, int qtdTiposPagamentos);
-
-// decide se remove por nome ou posicao
-void removerRegistro(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
+void alterarRegistro(Lista *l);
 
 // Remover registro por nome
-void removerRegistroPorNome(Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
-
-// remove registros por posicao
-void removerRegistroPorPosicao(Lista *l, int posicao);
+void removerRegistroPorNome(Lista *l);
 
 // relatorio por categoria
 void relatorioPorCategoria(const Lista *l, const char categorias[][TAM_NOME], int qtdCategorias);
@@ -51,7 +44,7 @@ int calcularEstatisticas(const Lista *l, float *maior, float *menor, float *medi
 Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncontrados);
 
 // chama a funcao de criar uma lista dinamica, e imprime ela.
-void listarPorValorMinimo (const Lista *l, const char categorias[][TAM_NOME], const char tiposPagamentos[][TAM_NOME]);
+void listarPorValorMinimo (const Lista *l);
 
 // libera a lista, chamando uma funcao recursiva
 void liberarLista(Lista *l);

@@ -2,10 +2,39 @@
 // Nome: Vinícius Pereda --- Matrícula: AQ3046419
 #include "lista.h"
 
-// adiciona registro
-void adicionarRegistro(Lista *l) {
+// Insere um nó de registro ordenado por dia
+int inserirRegistroOrdenadoPorDia(Lista *lr, const Registro *r) {
+    No *novo = (No *) malloc(sizeof(No));
+    int ok = 0;
+    if(novo != NULL) {
+        novo->info = *r;
+        novo->prox = NULL;
+        
+        if(lr->inicio == NULL || lr->inicio->info.data.dia > novo->info.data.dia) {
+            novo->prox = lr->inicio;
+            lr->inicio = novo;
+        } else {
+            No *aux = lr->inicio;
+        
+            while(aux->prox != NULL && aux->prox->info.data.dia <= novo->info.data.dia) {
+                aux = aux->prox;
+            }
+            novo->prox = aux->prox;
+            aux->prox = novo;
+        }
+
+        ok = 1;
+        lr->tam = lr->tam + 1;
+    }
+
+    return ok;
+}
+
+// adiciona registro a lista do mês
+void adicionarRegistro(Lista *lr, Data data) {
     Registro r = criarRegistro();
-    int ok = inserirOrdenadoPorData(l, &r);
+    r.data = data;
+    int ok = inserirRegistroOrdenadoPorDia(lr, &r);
 
     if(ok) {
         printf("\nRegistrada com sucesso.\n");
@@ -15,52 +44,13 @@ void adicionarRegistro(Lista *l) {
     }
 }
 
-// Insere um nó ordenado por data:
-int inserirOrdenadoPorData(Lista *l, const Registro *r) {
-    No *novo = (No *) malloc(sizeof(No));
-    int ok = 0;
-    if(novo != NULL) {
-        novo->info = *r;
-        novo->prox = NULL;
-        
-        if(l->inicio == NULL || isDataNovaMenor(l->inicio->info.data, novo->info.data)) {
-            novo->prox = l->inicio;
-            l->inicio = novo;
-            l->inicio->info.posicao = 1;
-        } else {
-            No *aux = l->inicio;
-        
-            while(aux->prox != NULL && !isDataNovaMenor(aux->prox->info.data, novo->info.data)) {
-                aux = aux->prox;
-            }
-            novo->prox = aux->prox;
-            aux->prox = novo;
-        }
-
-        // Atualiza a posição de todos os nós da lista
-        No *atual = l->inicio;
-        int pos = 1; 
-        while (atual != NULL) {
-            atual->info.posicao = pos;
-            pos++;
-            atual = atual->prox;
-        }
-
-        ok = 1;
-        l->tam = l->tam + 1;
-    }
-
-    return ok;
-}
-
 // Buscar registro por nome
 No *buscarPorNome(const Lista *l) {
     No *p = l->inicio;
     No *achou = NULL;
     char nome[TAM_NOME];
 
-    printf("\nDigite o nome do registro que deseja buscar: ");
-    lerStringMinuscula(nome, TAM_NOME);
+    lerNomeLimpo("\nDigite o nome do registro qye deseja buscar: ", nome, TAM_NOME);
 
     while(p != NULL && achou == NULL) {
         if(strcmp(p->info.nome, nome) == 0 || strstr(p->info.nome, nome) != NULL) {
@@ -78,84 +68,10 @@ No *buscarPorNome(const Lista *l) {
     return achou;
 }
 
-// Buscar registro por posicao
-No *buscarPorPosicao(const Lista *l) {
-    int posicao = validarNumeroInteiroNoIntervalo("\nDigite a posição buscada: ", 1, l->tam, 0, NULL);
 
-    No *p = l->inicio;
-    No *achou = NULL;
-
-    while(p != NULL && achou == NULL) {
-        if(p->info.posicao == posicao) {
-            achou = p;
-        }
-        p = p->prox;
-    }
-
-    if(achou != NULL) {
-        imprimirRegistro(achou->info);
-    } else {
-        printf("\nNão existe a posição %d na lista.\n", posicao);
-    }
-
-    return achou;
-}
-
+// TODO: mude para opcoes de alterarRegistro, para que decida qual atributo quer alterar, e um menu devoltar, para desistir de alterar ou continuar a alterar mais coisas, cada alteraçao imprimir na tela o registro, apesar que alterar o registro de data vai fazer com que exclua da memoria este nó, e inicialize ele passando os dados novos.
 // Alterar registro por nome ou posicao
-void alterarRegistro(Lista *l) {
-    No *p;
-    int opcaoBusca = validarNumeroInteiroNoIntervalo("\nDeseja alterar o registro por [1 - NOME | 2 - POSICAO]: ", 1, 2, 0, NULL);
-
-    if(opcaoBusca == 1) {
-        p = buscarPorNome(l);
-    } else {
-        p = buscarPorPosicao(l);
-    }
-
-    if(p == NULL) {
-        printf("\nPosicao invalida");
-        return;
-    }
-
-    printf("\n========== ALTERANDO REGISTRO ==========\n\n");
-    p->info.data = criarData(); 
-
-    char nome[TAM_NOME];
-    printf("Digite o nome do registro: ");
-    lerStringMinuscula(nome, TAM_NOME);
-    strcpy(p->info.nome, nome);
-
-    char resumo[TAM_RESUMO];
-    printf("Digite o resumo do registro: ");
-    lerStringMinuscula(resumo, TAM_RESUMO);
-    strcpy(p->info.resumo, resumo);
-
-    p->info.categoria = validarNumeroInteiroNoIntervalo("Dite a categoria: ");
-    p->info.tipoPagamento = validarNumeroInteiroNoIntervalo("Digite a Formas de pagamento: ");
-    p->info.valor = validarNumeroFloat("Digite o valor do registro: R$");
-
-    // imprimirRegistro(p->info, categorias, tiposPagamentos);
-
-    Registro registroAtualizado = p->info;
-    removerRegistroPorPosicao(l, p->info.posicao);
-    inserirOrdenadoPorData(l, &registroAtualizado);
-}
-
-// decide se vai remover por nome ou posicao
-void removerRegistro(Lista *l) {
-    int opcaoBusca = validarNumeroInteiroNoIntervalo("Deseja remover o registro por [1 - NOME | 2 - POSICAO]: ", 1, 2, 0, NULL);
-
-    if(opcaoBusca == 1) {
-        removerRegistroPorNome(l);
-    } else {
-        int posicao = validarNumeroInteiroNoIntervalo("Digite a posição para remover: ", 1, l->tam, 0, NULL);
-        removerRegistroPorPosicao(l, posicao);
-    }
-
-}
-
-// Remover registro por nome
-void removerRegistroPorNome(Lista *l) {
+void alterarRegistroPorNome(Lista *l) {
     No *p = buscarPorNome(l);
 
     if(p == NULL) {
@@ -163,20 +79,43 @@ void removerRegistroPorNome(Lista *l) {
         return;
     }
 
-    removerRegistroPorPosicao(l, p->info.posicao);
+    // printf("\n========== ALTERANDO REGISTRO ==========\n\n");
+    // p->info.data = criarData(); 
+
+    // char nome[TAM_NOME];
+    // printf("Digite o nome do registro: ");
+    // lerStringMinuscula(nome, TAM_NOME);
+    // strcpy(p->info.nome, nome);
+
+    // char resumo[TAM_RESUMO];
+    // printf("Digite o resumo do registro: ");
+    // lerStringMinuscula(resumo, TAM_RESUMO);
+    // strcpy(p->info.resumo, resumo);
+
+    // p->info.categoria = validarNumeroInteiroNoIntervalo("Dite a categoria: ");
+    // p->info.tipoPagamento = validarNumeroInteiroNoIntervalo("Digite a Formas de pagamento: ");
+    // p->info.valor = validarNumeroFloat("Digite o valor do registro: R$");
+
+    // // imprimirRegistro(p->info, categorias, tiposPagamentos);
+
+    // Registro registroAtualizado = p->info;
+    // removerRegistroPorPosicao(l, p->info.posicao);
+    // inserirOrdenadoPorData(l, &registroAtualizado);
 }
 
-// remove registro por posicao
-void removerRegistroPorPosicao(Lista *l, int posicao) {
-    int pos = 0;
+
+// Remover registro por nome
+void removerRegistroPorNome(Lista *l) {
+    char nome[TAM_NOME];
+
+    lerNomeLimpo("\nDigite o nome do registro que deseja buscar: ", nome, TAM_NOME);
 
     No *ant = NULL;
     No *p = l->inicio;
 
-    while(p != NULL && posicao != pos + 1) {
+    while(p != NULL && !(strcmp(p->info.nome, nome) == 0 || strstr(p->info.nome, nome) != NULL)) {
         ant = p;
         p = p->prox;
-        pos++;
     }
 
     if(p != NULL) {
@@ -190,63 +129,52 @@ void removerRegistroPorPosicao(Lista *l, int posicao) {
     }
 }
 
-// lista todos os registros em ordem de insersão
-void listarRegistro(const Lista *l) {
+// Listar os registros por ordem de tipos de transação
+void listarRegistroPorTipoTransacao(Lista *l) {
     No *p = l->inicio;
-    int posicao = 0;
-    const char categorias[][TAM_NOME] = CATEGORIAS_ENTRADAS;
-    const char tiposPagamentos[][TAM_NOME] = TIPOS_PAGAMENTOS;
-
-    printf("\n=================================================== LISTA DOS REGISTROS FINANCEIROS ===================================================\n");
+    printf("\n=================================================== PLANILHA FINANCEIRA: %02d/%04d ===================================================\n", l->mes, l->ano);
     printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
-    printf("%*s%7s%*s | %*s%4s%*s | %*s%4s%*s | %*s%6s%*s | %*s%s%*s | %*s%s%*s | %*s%s\n",
-        2, "",
-        "POSICAO",
-        2, "",
-        3, "",
-        "DATA",
-        3, "",
-        7, "",
-        "NOME",
-        7, "",
-        10, "",
-        "RESUMO",
-        10, "",
-        6, "",
-        "CATEGORIA",
-        5, "",
-        5, "",
-        "PAGAMENTO",
-        6, "",
-        3, "",
-        "VALOR"
-    );
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
-
-    while(p != NULL) {
-        printf("%*s%03d%*s | %02d/%02d/%04d | ", 
-            4, "",
-            posicao + 1,
-            4, "",
-            p->info.data.dia,
-            p->info.data.mes,
-            p->info.data.ano
+    for (int i = 0; i < QTD_TIPOS_TRANSACOES; i++)
+    {
+        printf("\n=================================================== %s ===================================================\n", TIPOS_TRANSACOES[i]);
+        printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
+        printf("%*s%7s%*s | %*s%4s%*s | %*s%4s%*s | %*s%6s%*s | %*s%s%*s | %*s%s%*s | %*s%s\n",
+            2, "","TIPO DE TRANSAÇÃO", 2, "",
+            3, "", "DATA", 3, "",
+            7, "", "NOME", 7, "",
+            10, "", "RESUMO", 10, "",
+            6, "", "CATEGORIA", 5, "",
+            5, "", "PAGAMENTO", 6, "",
+            3, "", "VALOR"
         );
+        printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
 
-        imprimirTextoLimpo(p->info.nome, 18);
-        printf(" | ");
-        imprimirTextoLimpo(p->info.resumo, 26);
-        printf(" | ");
-        imprimirTextoLimpo(categorias[p->info.categoria - 1], 20);
-        printf(" | ");
-        imprimirTextoLimpo(tiposPagamentos[p->info.tipoPagamento - 1], 20);
-        printf(" | ");
+        while(p != NULL) {
+            if(i == p->info.tipoTransacao - 1) {
+                printf("%*s%s%*s | %02d/%02d/%04d | ", 
+                    4, "",TIPOS_TRANSACOES[p->info.tipoTransacao - 1], 4, "",
+                    p->info.data.dia, p->info.data.mes, p->info.data.ano
+                );
 
-        printf("%*sR$%6.2f\n", 2, "", p->info.valor);
-        p = p->prox;
-        posicao++;
+                imprimirTextoLimpo(p->info.nome, 18);
+                printf(" | ");
+                imprimirTextoLimpo(p->info.descricao, 26);
+                printf(" | ");
+                if(i == 0) {
+                    imprimirTextoLimpo(CATEGORIAS_ENTRADAS[p->info.categoria - 1], 20);
+                } else {
+                    imprimirTextoLimpo(CATEGORIAS_SAIDAS[p->info.categoria - 1], 20);
+                }
+                printf(" | ");
+                imprimirTextoLimpo(METODOS_PAGAMENTOS[p->info.metodoPagamento - 1], 20);
+                printf(" | ");
+
+                printf("%*sR$%6.2f\n", 2, "", p->info.valor);
+                p = p->prox;
+            }
+        }
     }
-    printf("---------------------------------------------------------------------------------------------------------------------------------------\n");
+    
 }
 
 // Cria um vetor float (zerado) para registrar o total de cada categorias
@@ -276,7 +204,8 @@ void relatorioPorCategoria(const Lista *l, const char categorias[][TAM_NOME], in
 // Cria uma matriz onde as linhas sao categorias e colunas sao os meses (zerados)
 // Vai somando os valores de categoria por mes
 void relatorioCategoriaPorMes(const Lista *l, const char categorias[][TAM_NOME], int qtdCategorias) {
-    int ano = validarNumeroInteiroNoIntervalo("Digite o ano do registro [2020-2030]: ", 2020, 2030, 0, NULL);
+    // int ano = validarNumeroInteiroNoIntervalo("Digite o ano do registro [2020-2030]: ", 2020, 2030, 0, NULL);
+    int ano = 1111;
 
     float matriz[qtdCategorias][12];
     float totalMes[12] = {0.0f};
@@ -401,7 +330,8 @@ Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncon
 
 // chama a funcao de criar uma lista dinamica, e imprime ela.
 void listarPorValorMinimo (const Lista *l) {
-    float min = validarNumeroFloat("Digite o valor minimo para filtrar: R$");
+    // float min = validarNumeroFloat("Digite o valor minimo para filtrar: R$");
+    float min = 1.1;
     int qtdFiltrados = 0;
 
     Registro *resultados = filtrarPorValorMinimo(l, min, &qtdFiltrados);
