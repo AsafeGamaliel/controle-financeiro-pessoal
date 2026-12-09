@@ -22,7 +22,10 @@ typedef struct {
 // Cria, valida e retorna um registro
 Registro criarRegistro();
 
-// Imprimir registro 
-void imprimirRegistro(const Registro r);
+// Imprimir registro expandido: cada atributo por linha
+void imprimirRegistroExpandido(const Registro r);
+
+// Imprimir o registro em uma linha, feito para listas
+void imprimirRegistroLinha(const Registro r, int posicao);
 
 #endif

@@ -1,50 +1,51 @@
-# TEMA: controle-financeiro-pessoal
-Projeto de controle financeiro pessoal, utilizando a linguagem C em modo texto. O programa vai registrar entradas e saída de dinheiro, fazer relatórios através de um menu que permite o usuário adicionar, lista, procurar, alterar  e remover algum item da lista financeira (como fosse uma planilha de controle de gastos pessoais).
+# Sistema de Gestão Financeira Pessoal em C
 
-# COMO COMPILAR E EXECUTAR, ATÉ ENTRADA DE DADOS:
-# WINDOW:
+**Autores:** Asafe Gamaliel da Silva (AQ3045391) e Vinícius Pereda (AQ3046419)
 
-#como compilar e rodar um arquivo:
-gcc ./financas.c -o ./financas.exe & financas.exe 
+## Objetivo
+Este projeto é um sistema de controle financeiro pessoal desenvolvido em linguagem C para rodar via terminal. O objetivo é permitir que o usuário organize, filtre e analise suas entradas e saídas financeiras ao longo dos anos, garantindo persistência de dados em arquivo externo e gerenciamento dinâmico de memória.
 
-#como compilar e rodar com um arquivo de entrada:
-gcc ./financas.c -o ./financas.exe & financas.exe < entrada.txt > saida.txt
+## Como funciona (Resumo)
+O sistema organiza os dados em uma estrutura hierárquica de **listas simplesmente encadeadas**:
+1. **Lista de Anos (`ListaPlanilhas`):** Armazena as planilhas anuais ordenadas cronologicamente.
+2. **Vetor de Meses (`Planilha`):** Cada ano possui 12 listas mensais (Janeiro a Dezembro).
+3. **Lista de Registros (`Lista`):** Cada mês guarda os lançamentos financeiros ordenados pelo dia.
 
-#compila temporariamente e cria o executavel de financas.c
-gcc -Wall -Wextra -std=c99 financas.c lista.c no.c registro.c data.c geral.c -o financas.exe && financas.exe
+* **Persistência:** Ao iniciar, o programa carrega os lançamentos salvos em `registros.txt`. Ao encerrar (opção `0`), todas as alterações são gravadas novamente no arquivo e a memória alocada dinamicamente é liberada.
+* **Funcionalidades:** Adicionar registros com validação de data (incluindo anos bissextos), listar com múltiplos filtros combinados (ano, mês, tipo, categoria, pagamento e valor mínimo), buscar por nome, alterar dados (com realocação automática se a data mudar), remover registros e gerar relatórios consolidados e estatísticas.
 
-# LINUX:
+## Como Compilar e Executar
 
-#como compilar e rodar um arquivo:
-gcc ./financas.c -o ./financas && ./financas
+Certifique-se de ter o compilador **GCC** instalado e todos os arquivos `.c` e `.h` na mesma pasta.
 
-#como compilar e rodar com um arquivo de entrada:
-gcc ./financas.c -o ./financas && ./financas < entrada.txt
+### 1. Compilação
+Abra o terminal na pasta do projeto e execute:
+```bash
+gcc main.c geral.c data.c registro.c lista.c planilha.c listaPlanilha.c -o financas
+gcc -Wall -Wextra -std=c99 financas.c listaPlanilha.c noPlanilha.c planilha.c lista.c no.c registro.c data.c geral.c -o financas.exe && financas.exe
+```
 
-#compila temporariamente e cria o executavel de financas.c
-gcc -Wall -Wextra -std=c99 financas.c lista.c no.c registro.c data.c geral.c -o financas && financas
+### 2. Execução Interativa
+* **Linux / macOS:**
+  ```bash
+  ./financas
+  ```
+* **Windows (CMD ou PowerShell):**
+  ```cmd
+  financas.exe
+  ```
 
-
-# Funcionalidades
-(1) Adicionar registro.
-(2) Listar registros.
-(3) Buscar registros por nome.
-(4) Buscar registros por posicao.
-(5) Alterar registros.
-(6) Remover registros.
-(7) Listar registros por categoria.
-(8) Listar registros por categoria no mês.
-(9) Listar o valor maior, menor e média do registro.
-(10) Listar registros por valor mínimo.
-(0) Sair.
-
-# Divisão de tarefas:
-
-Asafe: propois o tema, criou a base da lista (o que ia ter).
-Vinicius: avaliou, e refinou o código.
-
-Os dois foram implementando juntos.
-
-# Uso de IA
-criar arquivo de entrada.txt e tirar duvidas sobre o código.
-
+### 3. Execução Automatizada (Teste com `entrada.txt`)
+Caso queira testar o sistema automaticamente utilizando o arquivo de entradas pré-definidas:
+* **Linux / macOS / Git Bash:**
+  ```bash
+  ./financas < entrada.txt
+  ```
+* **Windows (CMD):**
+  ```cmd
+  financas.exe < entrada.txt
+  ```
+* **Windows (PowerShell):**
+  ```powershell
+  Get-Content entrada.txt | .\financas.exe
+  ```

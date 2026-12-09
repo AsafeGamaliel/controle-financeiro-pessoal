@@ -1,3 +1,5 @@
+// Nome: Asafe Gamaliel da Silva --- Matrícula: AQ3045391
+// Nome: Vinícius Pereda --- Matrícula: AQ3046419
 #ifndef NO_PLANILHA_H
 #define NO_PLANILHA_H
 

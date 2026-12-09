@@ -1,0 +1,50 @@
+1;5;1;2024;Salario Mensal;Recebimento do salario referente ao mes de dezembro na empresa;1;4;3450.00
+2;12;1;2024;Compras Supermercado;Compra mensal de alimentos e limpeza no supermercado com a familia;5;2;642.80
+2;18;1;2024;Corrida Uber;Corrida de Uber para ir ao medico no centro pela manha;7;3;24.50
+2;25;1;2024;Conta de Energia;Pagamento do boleto de luz referente ao consumo de janeiro;10;5;189.90
+1;3;2;2024;Presente Aniversario;Dinheiro ganho de presente da minha avo no meu aniversario;2;1;200.00
+2;10;2;2024;Jantar iFood;Pedido de pizza no iFood para jantar em casa com amigos no sabado;8;3;88.90
+2;19;2;2024;Farmacia Remedios;Compra de analgesicos e vitaminas na farmacia do bairro;6;2;74.30
+3;27;2;2024;Estorno Compra Online;Devolucao do valor de uma camiseta que veio com tamanho errado;3;5;69.90
+4;4;3;2024;Emprestimo Amigo;Dinheiro emprestado para o Carlos pagar o conserto do carro;4;5;300.00
+2;15;3;2024;Corte de Cabelo;Corte de cabelo e barba na barbearia antes de viajar;9;1;45.00
+1;5;4;2024;Salario Abril;Deposito do salario mensal na conta corrente principal;1;4;3450.00
+2;11;4;2024;Feira e Hortifruti;Compra de frutas, legumes e verduras frescas na feira;5;1;92.40
+2;20;4;2024;Consulta Odontologica;Limpeza dental e avaliacao de rotina no dentista;6;3;220.00
+2;28;4;2024;Boleto Internet;Pagamento da fatura mensal de internet fibra optica residencial;10;5;119.90
+2;6;5;2024;Almoco iFood;Marmita pedida pelo iFood durante o horario de almoco no trabalho;8;5;32.50
+3;14;5;2024;Reembolso Uber;Devolucao de cobranca duplicada feita pelo aplicativo;3;3;18.75
+2;22;5;2024;Gas de Cozinha;Troca do botijao de gas que acabou durante o preparo do almoco;9;2;115.00
+4;30;5;2024;Emprestimo Irma;Ajuda financeira emprestada para minha irma pagar a faculdade;4;5;500.00
+1;5;6;2024;Salario Junho;Pagamento salarial mensal referente aos dias trabalhados em maio;1;4;3520.00
+2;13;6;2024;Uber Volta Festa;Volta de Uber para casa apos aniversario de um colega de trabalho;7;3;37.80
+2;21;6;2024;Compra Acougue;Carnes para o churrasco de domingo com os familiares;5;2;178.50
+1;29;6;2024;Bonus Semestral;Premiacao extra depositada pela empresa por metas batidas;1;4;850.00
+2;7;7;2024;Exame de Sangue;Coparticipacao em exames laboratoriais de check-up anual;6;2;65.00
+2;16;7;2024;Boleto Agua;Pagamento da conta de agua e esgoto do mes de julho;10;5;84.20
+2;24;7;2024;Lanche iFood;Hamburguer e refrigerante pedidos no iFood na sexta a noite;8;3;54.90
+1;5;8;2024;Salario Agosto;Salario mensal recebido via transferencia bancaria;1;4;3520.00
+2;14;8;2024;Compra Papelaria;Cadernos, canetas e materiais necessarios para curso noturno;9;2;68.00
+3;25;8;2024;Devolucao Loja;Estorno de fone de ouvido com defeito devolvido na loja;3;2;129.90
+2;3;9;2024;Supermercado Semana;Reposicao de cafe, leite, paes e itens basicos da despensa;5;5;145.60
+2;18;9;2024;Uber Aeroporto;Corrida de Uber ate o terminal rodoviario para viagem de feriado;7;3;49.00
+4;29;9;2024;Emprestimo Primo;Valor emprestado para meu primo comprar passagem de onibus;4;1;150.00
+1;5;10;2024;Salario Outubro;Recebimento liquido do salario mensal na conta;1;4;3520.00
+2;19;10;2024;Boleto Condominio;Pagamento mensal da taxa de condominio do apartamento;10;5;420.00
+1;25;12;2024;Presente de Natal;Transferencia via pix enviada pelo meu pai de presente de Natal;2;5;350.00
+1;6;1;2025;Salario Janeiro;Primeiro salario do ano depositado pela empresa;1;4;3780.00
+2;15;2;2025;Consulta Oftalmologista;Consulta de vista e troca da receita do oculos de grau;6;3;280.00
+2;8;3;2025;Supermercado Atacado;Compra grande de mantimentos no atacadao para economizar;5;2;789.45
+2;21;4;2025;Jantar Japones iFood;Combinado de sushi pedido no iFood para comemorar promocao;8;3;112.00
+3;10;5;2025;Estorno Ingresso;Reembolso de ingresso de show que foi cancelado pela produtora;3;4;160.00
+2;17;6;2025;Conserto Chuveiro;Compra de resistencia nova para trocar o chuveiro queimado;9;1;38.50
+4;26;7;2025;Emprestimo Colega;Emprestimo rapido no pix para colega pagar almoco sem carteira;4;5;45.00
+2;9;8;2025;Uber Chuva;Corrida de Uber voltando do trabalho por causa de tempestade;7;5;29.90
+2;20;9;2025;Boleto Cartao;Pagamento do boleto da fatura mensal do cartao de credito;10;5;985.30
+1;12;10;2025;Presente Dia Criancas;Dinheiro ganho de tia querida como lembranca de infancia;2;1;100.00
+2;28;11;2025;Farmacia Gripe;Compra de xarope, pastilhas e antialergico na drogaria;6;2;58.70
+1;5;1;2026;Salario Janeiro 2026;Pagamento salarial com reajuste anual depositado em conta;1;4;4100.00
+2;14;1;2026;Compra Mercado Mes;Abastecimento completo da casa com produtos de limpeza e comida;5;2;695.10
+2;2;2;2026;Acai iFood;Pedido de acai com frutas no iFood na tarde de domingo;8;5;28.90
+3;19;3;2026;Devolucao Frete;Estorno parcial de frete cobrado indevidamente em compra;3;5;22.40
+2;7;4;2026;Boleto Celular;Pagamento mensal do plano pos-pago de telefonia movel;10;5;69.99

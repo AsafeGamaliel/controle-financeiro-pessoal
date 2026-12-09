@@ -12,9 +12,6 @@ typedef struct {
     int ano;
 } Data;
 
-// Valida os dados, cria uma data e a retorna
-Data criarData();
-
 // Validar ano bissexto
 int isAnoBissexto(int ano);
 

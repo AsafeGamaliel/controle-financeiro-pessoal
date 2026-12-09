@@ -19,32 +19,11 @@ int inserirRegistroOrdenadoPorDia(Lista *lr, const Registro *r);
 // adiciona entrada
 void adicionarRegistro(Lista *l, Data data);
 
-// Listar os registros por ordem de tipos de transação
-void listarRegistroPorTipoTransacao(Lista *l);
-
-// Buscar registro por nome
-No *buscarPorNome(const Lista *l);
-
-// Alterar registro por nome ou posicao
-void alterarRegistro(Lista *l);
-
-// Remover registro por nome
-void removerRegistroPorNome(Lista *l);
-
-// relatorio por categoria
-void relatorioPorCategoria(const Lista *l, const char categorias[][TAM_NOME], int qtdCategorias);
-
-// relatorio das categoria por mes
-void relatorioCategoriaPorMes(const Lista *l, const char categorias[][TAM_NOME], int qtdCategorias);
-
-// vai pegar os valores na main: maior, menor, media, calcula e modificar eles direto da função
-int calcularEstatisticas(const Lista *l, float *maior, float *menor, float *media);
-
-// Retorna um vetor dinâmico alocado com malloc e salva o tamanho encontrado em *qtdEncontrados
-Registro *filtrarPorValorMinimo(const Lista *l, float valorMinimo, int *qtdEncontrados);
-
-// chama a funcao de criar uma lista dinamica, e imprime ela.
-void listarPorValorMinimo (const Lista *l);
+// Listar os registros por filtro:
+// (1) tipo de transação
+// (2) categorias
+// (3) método de pagamento
+int listarRegistroMensalPorFiltro(Lista *l, int filtroTipoTransacao, int filtroCategoria, int filtroMetodoPagamento, int filtroValorMinimo);
 
 // libera a lista, chamando uma funcao recursiva
 void liberarLista(Lista *l);

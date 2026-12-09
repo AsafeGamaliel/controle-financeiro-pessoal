@@ -1,589 +1,524 @@
 1
-1
-19
-4
-2026
-emprestimo amigo
-devolucao emprestimo carlos
-5
-6
-400.00
-1
-1
-30
-11
-2026
-primeira parcela decimo
-13 salario
-1
-5
-2400.00
-2
-1
-3
-1
-2026
-supermercado dia
-compras do mes
-1
-2
-620.40
-1
-1
-5
-2
-2026
-salario fevereiro
-pagamento mensal empresa
-1
-5
-4500.00
-1
-1
-21
-10
-2026
-freela api
-integracao pagamento
-3
-6
-1400.00
-2
-1
-16
-5
-2026
-tenis corrida
-roupa academia
-6
-4
-320.00
-1
-1
-5
-8
-2026
-salario agosto
-pagamento mensal empresa
-1
-5
-4650.00
-2
-1
-25
-5
-2026
-gasolina aditivada
-viagem curta
-4
-2
-195.00
-1
-1
-11
-9
-2026
-presente pai
-ajuda de custo
-2
-1
-250.00
-1
-1
-22
-5
-2026
-freela app
-ajuste layout mobile
-3
-6
-950.00
-2
-1
-13
-9
-2026
-corte cabelo
-barbearia mensal
-6
-6
-55.00
-1
-1
-20
-12
-2026
-segunda parcela decimo
-13 salario final
-1
-5
-2150.00
-2
-1
-27
-3
-2026
-uber trabalho
-corridas semana
-4
-3
-78.50
-2
-1
-14
-2
-2026
-jantar pizzaria
-saida fim de semana
-5
-3
-135.00
-2
-1
-4
-3
-2026
-atacadao compras
-estoque alimentos
-1
-2
-540.00
-2
-1
-23
-7
-2026
-mercado bairro
-padaria e frios
-1
-1
-65.40
-1
-1
-14
-2
-2026
-presente aniversario
-pix recebido tia
-2
-6
-300.00
-2
-1
-8
-2
-2026
-farmacia drogal
-remedios gripe
-2
-3
-94.80
-1
-1
-5
-5
-2026
-salario maio
-pagamento mensal empresa
-1
-5
-4650.00
-2
+2024
 1
 10
 1
-2026
-conta energia
-fatura cpfl janeiro
-7
-6
-185.30
-2
-1
-29
-4
-2026
-almoco executivo
-restaurante centro
-5
-2
-48.00
-1
+freelance site
+criacao de pagina web para cliente local
 1
 5
+850.00
 1
-2026
-salario janeiro
-pagamento mensal empresa
-1
-5
-4500.00
-2
-1
-12
-8
-2026
-presente amigo
-livro programacao
-3
-3
-85.00
-1
-1
-5
-9
-2026
-salario setembro
-pagamento mensal empresa
-1
-5
-4800.00
-2
-1
-11
-7
-2026
-boleto condominio
-taxa mensal
-7
-6
-410.00
-2
-1
-10
-12
-2026
-ceia natal
-compras festa
-1
-3
-730.00
-2
-1
-19
-4
-2026
-presente mae
-perfume boticario
-3
-4
-189.90
-2
-1
-14
-10
-2026
-churrascaria
-almoco domingo
-5
-3
-175.00
-2
-1
-22
-2
-2026
-internet fibra
-mensalidade vivo
-7
-6
-119.90
-1
-1
-5
-10
-2026
-salario outubro
-pagamento mensal empresa
-1
-5
-4800.00
-1
-1
-5
-11
-2026
-salario novembro
-pagamento mensal empresa
-1
-5
-4800.00
-1
-1
-5
-6
-2026
-salario junho
-pagamento mensal empresa
-1
-5
-4650.00
-2
-1
-22
-12
-2026
-presente natal
-lembrancas familia
-3
-4
-350.00
-2
+2024
 1
 15
-3
-2026
-consulta dentista
-limpeza semestral
 2
-4
-250.00
-2
+conta celular
+pagamento mensal plano controle operadora
+10
+5
+59.90
 1
-24
-8
-2026
-troca oleo
-manutencao preventiva
+2024
+1
+22
 4
+cinema shopping
+ingresso e pipoca filme de estreia no fim de semana
+9
+3
+78.50
+1
+2024
+2
+5
+1
+salario fevereiro
+recebimento salario mensal empresa
+1
+4
+3450.00
+1
+2024
+2
+14
+4
+presente namorada
+compra de chocolates e flores dia especial
+2
+3
+125.00
+1
+2024
+2
+20
+3
+parcela notebook
+segunda parcela notebook novo para estudos
+9
+3
+320.00
+1
+2024
+3
+8
+2
+academia mensal
+mensalidade academia do bairro marco
+6
+2
+110.00
+1
+2024
+3
+19
+4
+uber centro
+corrida de uber reuniao de trabalho
+7
+5
+22.40
+1
+2024
+3
+25
+4
+lanche noite
+pedido hamburguer artesanal pelo ifood
+8
+3
+48.90
+1
+2024
+4
+4
+1
+rendimento extra
+venda de livros usados na internet
+3
+5
+95.00
+1
+2024
+4
+12
+2
+internet casa
+fatura mensal internet fibra optica
+10
+5
+119.90
+1
+2024
+4
+27
+4
+compra padaria
+paes frios e leite cafe da manha
+5
+1
+34.60
+1
+2024
+5
+6
+1
+salario maio
+deposito salario mensal conta corrente
+1
+4
+3520.00
+1
+2024
+5
+16
+4
+farmacia dor
+compra analgesico e antialergico drogaria
+6
+2
+42.30
+1
+2024
+5
+28
+3
+parcela tenis
+primeira parcela tenis corrida loja esportes
+9
+3
+149.90
+1
+2024
+6
+9
+4
+almoco domingo
+pedido comida japonesa ifood familia
+8
+3
+135.00
+1
+2024
+6
+18
+2
+boleto energia
+conta de luz referente consumo junho
+10
+5
+176.40
+1
+2024
+6
+25
+4
+uber aeroporto
+corrida uber terminal rodoviario viagem
+7
+3
+52.00
+1
+2024
+7
+5
+1
+salario julho
+pagamento salario mensal empresa
+1
+4
+3520.00
+1
+2024
+7
+14
+4
+mercado semana
+compra frutas verduras e carnes acougue
+5
+2
+215.80
+1
+2024
+7
+23
+1
+devolucao loja
+estorno compra online produto com defeito
+3
+5
+89.90
+1
+2024
+8
+7
+2
+plano saude
+mensalidade convenio medico individual
+6
+5
+280.00
+1
+2024
+8
+17
+4
+pizza sabado
+pizza grande calabresa pedida no ifood
+8
+5
+74.00
+1
+2024
+8
+29
+3
+parcela curso
+parcela curso programacao avancada
+9
+3
+190.00
+1
+2024
+9
+5
+1
+salario setembro
+recebimento salario liquido mensal
+1
+4
+3520.00
+1
+2024
+9
+15
+4
+supermercado mes
+compra completa despensa e limpeza
+5
+2
+580.40
+1
+2024
+9
+24
+4
+uber chuva
+volta do trabalho de uber dia chuvoso
+7
+5
+28.50
+1
+2024
+10
+6
+1
+presente aniversario
+transferencia pix presente tia querida
+2
+5
+250.00
+1
+2024
+10
+18
+2
+boleto agua
+fatura mensal saneamento e agua
+10
+5
+86.70
+1
+2024
+11
+11
+3
+compra black friday
+fone bluetooth parcelado sem juros
+9
+3
+115.00
+1
+2024
+12
+20
+1
+decimo terceiro
+segunda parcela decimo terceiro salario
+1
+4
+1760.00
+1
+2025
+1
+10
+2
+ipva carro
+pagamento cota unica imposto veiculo
+10
+5
+1120.00
+1
+2025
+2
+14
+4
+jantar especial
+pedido restaurante italiano pelo ifood
+8
+3
+142.50
+1
+2025
+3
+22
+4
+consulta dentista
+limpeza e avaliacao odontologica rotina
+6
+2
+180.00
+1
+2025
+4
+9
+1
+emprestimo pago
+devolucao dinheiro emprestado ao primo
+4
+5
+150.00
+1
+2025
+5
+18
+4
+compra feira
+frutas legumes e temperos feira livre
+5
+1
+68.90
+1
+2025
+6
+25
+4
+uber show
+corrida ida e volta evento musical
+7
+3
+64.00
+1
+2025
+7
+12
+3
+parcela celular
+parcela aparelho celular novo loja
+9
 3
 240.00
 1
-1
-15
-6
-2026
-adiantamento ferias
-parcela ferias
-1
-5
-1500.00
-2
-1
-20
-6
-2026
-hamburgueria artesanal
-lanche sexta
-5
-6
-92.00
-2
-1
-17
-11
-2026
-compra roupa
-camisetas basicas
-6
-4
-210.00
-1
-1
-20
-1
-2026
-reembolso medico
-devolucao plano saude
-4
-5
-220.50
-2
-1
-18
-1
-2026
-posto shell
-abastecimento carro
-4
-2
-210.00
-2
-1
-7
-5
-2026
-supermercado savegnago
-feira e acougue
-1
-2
-490.75
-1
-1
-25
-2
-2026
-venda teclado
-venda usado olx
-4
-6
-180.00
-2
-1
-6
-4
-2026
-conta agua
-fatura daae abril
-7
-6
-88.20
-1
-1
-5
-3
-2026
-salario marco
-pagamento mensal empresa
-1
-5
-4500.00
-1
-1
-5
-4
-2026
-salario abril
-pagamento mensal empresa
-1
-5
-4650.00
-1
-1
-5
-7
-2026
-salario julho
-pagamento mensal empresa
-1
-5
-4650.00
-1
-1
-28
-7
-2026
-estorno compra
-devolucao loja online
-4
-3
-145.90
-1
-1
-16
+2025
 8
-2026
-freela logo
-criacao identidade visual
-3
-6
-600.00
+19
 2
-1
-26
-9
-2026
-supermercado pao acucar
-compras gerais
-1
-2
-580.10
-1
-1
-12
-1
-2026
-freela site
-landing page cliente
-3
-6
-850.00
-1
-1
-18
-3
-2026
-freela sistema
-manutencao banco de dados
-3
-6
-1200.00
-2
-1
-9
-6
-2026
-exame sangue
-checkup anual
-2
-2
-160.00
-1
-2
-1
-3
-salario
-1
-4
-1
-1
-7
-1
-8
-2026
-1
-9
-1
+boleto internet
+mensalidade internet banda larga agosto
 10
-1000.00
-1
 5
-2
+124.90
 1
-5
-1
-2026
-salario janeiro ajustado
-reajuste salarial
-1
-5
-4750.00
-1
-6
-2
-25
-2
-2
-2
-3
-supermercado
-2
-4
-1
-2
-7
-2
-8
-2026
-2
+2025
 9
-2
-10
-300.00
-2
-5
-2
-1
-3
-1
-2026
-supermercado dia ajustado
-compras mes atualizada
-1
-2
-650.00
-2
-6
-2
 27
+4
+acai tarde
+pedido acai com granola no ifood
+8
+5
+31.50
+1
+2025
+10
+15
+1
+bonus projeto
+gratificacao entrega projeto concluido
+1
+4
+600.00
+1
+2025
+11
+28
+4
+farmacia vitaminas
+compra suplementos e remedios gripe
+6
+2
+93.20
+1
+2025
+12
+24
+1
+presente natal
+dinheiro ganho presente natal familia
+2
+1
+300.00
+1
+2026
+1
+8
+4
+mercado janeiro
+reposicao alimentos inicio de ano
+5
+2
+412.60
+1
+2026
+2
+15
+4
+uber medico
+corrida uber clinica exames rotina
+7
+5
+26.80
+1
+2026
+3
+10
+2
+boleto condominio
+taxa condominial mensal apartamento
+10
+5
+435.00
+1
+2026
+4
+19
+4
+lanche domingo
+hamburguer e batata frita no ifood
+8
+3
+58.40
+1
+2026
+5
+12
+3
+parcela cadeira
+parcela cadeira ergonomica escritorio
+9
+3
+185.00
+1
+2026
+6
+21
+1
+reembolso viagem
+devolucao despesas viagem trabalho
+3
+4
+210.00
+1
+2026
+7
+14
+4
+exame vista
+consulta oftalmologista troca oculos
+6
+2
+250.00
+2
+2026
+0
+0
+0
+0
+0
+3
+uber
+4
+freelance
+1
+7
+920.00
+0
+5
+acai tarde
+1
+6
+0
+7
+2025
+8
 0

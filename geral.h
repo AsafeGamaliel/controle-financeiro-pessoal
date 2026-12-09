@@ -10,17 +10,12 @@
 #include <errno.h>
 #include <limits.h>
 
-
-// Apenas declara que esses vetores existem em algum lugar do projeto
 extern const char* TIPOS_TRANSACOES[];
-extern const char* CATEGORIAS_ENTRADAS[];
-extern const char* CATEGORIAS_SAIDAS[];
+extern const char* CATEGORIAS[];
 extern const char* METODOS_PAGAMENTOS[];
 
-// Se você usa macros de quantidade, defina os números fixos ou constantes aqui:
 extern const int QTD_TIPOS_TRANSACOES;
-extern const int QTD_CATEGORIAS_ENTRADAS;
-extern const int QTD_CATEGORIAS_SAIDAS;
+extern const int QTD_CATEGORIAS;
 extern const int QTD_METODOS_PAGAMENTOS;
 
 #define TAM_NOME 40
@@ -44,7 +39,22 @@ char *obterMensagemMenuPrincipal();
 // retorna uma mensagem com as opções em forma de menu
 char* criarMensagemMenu(const char* titulo, const char *opcoes[], int qtd_opcoes);
 
+// Retorna a posição em BYTES correspondente ao N-ésimo caractere visível
+int obterIndiceByte(const char *str, int posVisivel);
+
+// Conta quantos caracteres visíveis existem na string UTF-8
+int contarCaracteresVisiveis(const char *str);
+
 // Deixa string mais compacto e formatadas na impressão
 void imprimirTextoLimpo(const char *texto, int limite);
+
+// decide quais sao os filtros de imprimir
+void escolherFiltros(int *filtroTipoTransacao, int *filtroCategoria, int *filtroMetodoPagamento, float *filtroValorMinimo);
+
+// exibi os nomes dos campos dos registros, com o nome da categoria como titulo de divisão
+void exibirCamposListaMensal();
+
+// Verifica se 'busca' (já minúscula e sem acento) existe dentro de 'textoOriginal'
+int contemTextoIgnorandoCaso(const char *textoOriginal, const char *busca);
 
 #endif
