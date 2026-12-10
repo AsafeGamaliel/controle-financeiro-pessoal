@@ -1,524 +1,525 @@
 1
 2024
 1
-10
-1
-freelance site
-criacao de pagina web para cliente local
-1
 5
-850.00
+1
+salario janeiro
+pagamento mensal empresa
+1
+4
+4500.00
+1
+2024
+1
+10
+2
+aluguel apartamento
+aluguel residencial janeiro
+9
+5
+1450.00
 1
 2024
 1
 15
-2
-conta celular
-pagamento mensal plano controle operadora
-10
+4
+compras supermercado
+feira e mantimentos do mes
 5
-59.90
+2
+380.50
 1
 2024
 1
 22
 4
-cinema shopping
-ingresso e pipoca filme de estreia no fim de semana
-9
+corrida uber centro
+deslocamento reuniao trabalho
+7
 3
-78.50
+34.90
 1
 2024
 2
 5
 1
 salario fevereiro
-recebimento salario mensal empresa
+pagamento mensal empresa
 1
 4
-3450.00
+4500.00
 1
 2024
 2
-14
-4
-presente namorada
-compra de chocolates e flores dia especial
-2
-3
-125.00
-1
-2024
-2
-20
-3
-parcela notebook
-segunda parcela notebook novo para estudos
-9
-3
-320.00
-1
-2024
-3
-8
-2
-academia mensal
-mensalidade academia do bairro marco
-6
-2
-110.00
-1
-2024
-3
-19
-4
-uber centro
-corrida de uber reuniao de trabalho
-7
-5
-22.40
-1
-2024
-3
-25
-4
-lanche noite
-pedido hamburguer artesanal pelo ifood
-8
-3
-48.90
-1
-2024
-4
-4
-1
-rendimento extra
-venda de livros usados na internet
-3
-5
-95.00
-1
-2024
-4
 12
 2
-internet casa
-fatura mensal internet fibra optica
+conta energia eletrica
+fatura luz fevereiro
+10
+5
+185.40
+1
+2024
+2
+18
+4
+farmacia medicamentos
+remedios gripe e vitaminas
+6
+2
+112.00
+1
+2024
+2
+25
+3
+notebook trabalho
+parcela 1 de 10 notebook
+9
+3
+350.00
+1
+2024
+3
+5
+1
+salario marco
+pagamento mensal empresa
+1
+4
+4500.00
+1
+2024
+3
+14
+4
+pedido almoco ifood
+restaurante italiano almoco
+8
+3
+68.90
+1
+2024
+3
+20
+2
+internet fibra optica
+mensalidade banda larga
 10
 5
 119.90
 1
 2024
+3
+28
+1
+reembolso viagem
+devolucao despesas empresa
+3
+5
+240.00
+1
+2024
 4
-27
-4
-compra padaria
-paes frios e leite cafe da manha
 5
 1
-34.60
+salario abril
+pagamento mensal empresa
+1
+4
+4650.00
+1
+2024
+4
+11
+4
+supermercado mensal
+compras gerais casa abril
+5
+2
+420.30
+1
+2024
+4
+19
+3
+celular novo
+parcela 1 de 6 smartphone
+9
+3
+299.90
 1
 2024
 5
-6
+5
 1
 salario maio
-deposito salario mensal conta corrente
+pagamento mensal empresa
 1
 4
-3520.00
+4650.00
 1
 2024
 5
-16
+10
 4
-farmacia dor
-compra analgesico e antialergico drogaria
-6
+presente dia maes
+perfume e flores presente
 2
-42.30
+3
+180.00
 1
 2024
 5
-28
-3
-parcela tenis
-primeira parcela tenis corrida loja esportes
-9
-3
-149.90
+22
+4
+consulta dentista
+limpeza e avaliacao rotina
+6
+5
+220.00
 1
 2024
 6
-9
+5
+1
+salario junho
+pagamento mensal empresa
+1
 4
-almoco domingo
-pedido comida japonesa ifood familia
+4650.00
+1
+2024
+6
+15
+4
+jantar aniversario
+pedido ifood comida japonesa
 8
 3
-135.00
-1
-2024
-6
-18
-2
-boleto energia
-conta de luz referente consumo junho
-10
-5
-176.40
-1
-2024
-6
-25
-4
-uber aeroporto
-corrida uber terminal rodoviario viagem
-7
-3
-52.00
+145.00
 1
 2024
 7
 5
 1
 salario julho
-pagamento salario mensal empresa
+pagamento mensal empresa
 1
 4
-3520.00
+4650.00
 1
 2024
 7
-14
-4
-mercado semana
-compra frutas verduras e carnes acougue
-5
-2
-215.80
-1
-2024
-7
-23
-1
-devolucao loja
-estorno compra online produto com defeito
-3
-5
-89.90
-1
-2024
-8
-7
-2
-plano saude
-mensalidade convenio medico individual
-6
-5
-280.00
-1
-2024
-8
 17
 4
-pizza sabado
-pizza grande calabresa pedida no ifood
-8
-5
-74.00
+uber aeroporto
+viagem ferias julho
+7
+3
+89.50
 1
 2024
 8
-29
-3
-parcela curso
-parcela curso programacao avancada
-9
-3
-190.00
+5
+1
+salario agosto
+pagamento mensal empresa
+1
+4
+4650.00
+1
+2024
+8
+14
+2
+boleto condominio
+taxa condominial agosto
+10
+5
+410.00
 1
 2024
 9
 5
 1
 salario setembro
-recebimento salario liquido mensal
+pagamento mensal empresa
 1
 4
-3520.00
-1
-2024
-9
-15
-4
-supermercado mes
-compra completa despensa e limpeza
-5
-2
-580.40
-1
-2024
-9
-24
-4
-uber chuva
-volta do trabalho de uber dia chuvoso
-7
-5
-28.50
+4800.00
 1
 2024
 10
-6
-1
-presente aniversario
-transferencia pix presente tia querida
-2
+12
+4
+mercado semana
+frutas verduras e carnes
 5
-250.00
-1
-2024
-10
-18
 2
-boleto agua
-fatura mensal saneamento e agua
-10
-5
-86.70
+215.80
 1
 2024
 11
-11
+20
 3
-compra black friday
-fone bluetooth parcelado sem juros
+geladeira inox
+parcela 1 de 12 eletro
 9
 3
-115.00
+320.00
 1
 2024
 12
-20
+18
 1
 decimo terceiro
-segunda parcela decimo terceiro salario
+segunda parcela decimo terceiro
 1
 4
-1760.00
+2400.00
+1
+2025
+1
+5
+1
+salario janeiro
+pagamento mensal empresa
+1
+4
+5100.00
 1
 2025
 1
 10
 2
-ipva carro
-pagamento cota unica imposto veiculo
-10
+aluguel janeiro
+aluguel reajustado 2025
+9
 5
-1120.00
+1580.00
+1
+2025
+1
+16
+4
+compras atacadao
+abastecimento despensa mes
+5
+2
+540.00
+1
+2025
+2
+5
+1
+salario fevereiro
+pagamento mensal empresa
+1
+4
+5100.00
 1
 2025
 2
 14
 4
-jantar especial
-pedido restaurante italiano pelo ifood
-8
-3
-142.50
-1
-2025
-3
-22
-4
-consulta dentista
-limpeza e avaliacao odontologica rotina
+exames laboratoriais
+checkup anual sangue
 6
-2
-180.00
-1
-2025
-4
-9
-1
-emprestimo pago
-devolucao dinheiro emprestado ao primo
-4
-5
-150.00
-1
-2025
-5
-18
-4
-compra feira
-frutas legumes e temperos feira livre
-5
-1
-68.90
-1
-2025
-6
-25
-4
-uber show
-corrida ida e volta evento musical
-7
 3
-64.00
+310.00
 1
 2025
-7
-12
 3
-parcela celular
-parcela aparelho celular novo loja
-9
+5
+1
+salario marco
+pagamento mensal empresa
+1
+4
+5100.00
+1
+2025
 3
-240.00
-1
-2025
-8
-19
-2
-boleto internet
-mensalidade internet banda larga agosto
-10
-5
-124.90
-1
-2025
-9
-27
-4
-acai tarde
-pedido acai com granola no ifood
-8
-5
-31.50
-1
-2025
-10
-15
-1
-bonus projeto
-gratificacao entrega projeto concluido
-1
-4
-600.00
-1
-2025
-11
-28
-4
-farmacia vitaminas
-compra suplementos e remedios gripe
-6
-2
-93.20
-1
-2025
-12
-24
-1
-presente natal
-dinheiro ganho presente natal familia
-2
-1
-300.00
-1
-2026
-1
-8
-4
-mercado janeiro
-reposicao alimentos inicio de ano
-5
-2
-412.60
-1
-2026
-2
-15
-4
-uber medico
-corrida uber clinica exames rotina
-7
-5
-26.80
-1
-2026
-3
-10
-2
-boleto condominio
-taxa condominial mensal apartamento
-10
-5
-435.00
-1
-2026
-4
 19
 4
-lanche domingo
-hamburguer e batata frita no ifood
-8
-3
-58.40
+uber chuva volta
+corrida dinamica trabalho
+7
+5
+42.30
 1
-2026
+2025
+4
+8
+2
+boleto seguro auto
+parcela seguro veiculo
+10
+5
+275.00
+1
+2025
 5
 12
+4
+ifood fim semana
+hamburguer artesanal noite
+8
 3
-parcela cadeira
-parcela cadeira ergonomica escritorio
-9
-3
-185.00
+79.90
 1
-2026
+2025
 6
 21
 1
-reembolso viagem
-devolucao despesas viagem trabalho
-3
+emprestimo amigo
+pagamento recebido emprestimo
 4
-210.00
+5
+600.00
 1
-2026
+2025
 7
-14
+9
+3
+curso programacao
+parcela 1 de 6 especializacao
+9
+3
+190.00
+1
+2025
+8
+15
 4
-exame vista
-consulta oftalmologista troca oculos
+supermercado mensal
+compras limpeza e alimentos
+5
+2
+465.70
+1
+2025
+9
+25
+4
+presente casamento
+jogo panelas presente amigos
+2
+3
+290.00
+1
+2025
+10
+11
+2
+conta agua saneamento
+fatura agua outubro
+10
+5
+98.40
+1
+2025
+11
+17
+4
+farmacia manipulacao
+suplementos prescritos
 6
 2
-250.00
-2
-2026
-0
-0
-0
-0
-0
+165.00
+1
+2025
+12
+23
+4
+ceia natal mercado
+compras ceia fim de ano
+5
 3
-uber
+490.00
+1
+2026
+1
+5
+1
+salario janeiro
+pagamento mensal empresa
+1
+4
+5500.00
+1
+2026
+1
+12
+2
+aluguel apartamento
+aluguel mensal 2026
+9
+5
+1650.00
+1
+2026
+2
+8
+4
+corrida uber medico
+ida e volta clinica
+7
+5
+51.20
+1
+2026
+3
+14
+4
+almoco domingo ifood
+churrasco para familia
+8
+3
+132.50
+1
+2026
+4
+19
+1
+freelance sistema
+desenvolvimento sistema c
+1
+5
+1200.00
+1
+2026
+5
+22
+4
+teste remover
+registro criado para remover
+5
+1
+25.00
+2
+3
+salario
 4
 freelance
 1
 7
-920.00
+1350.00
 0
 5
-acai tarde
+teste remover
 1
 6
 0
 7
-2025
+2024
 8
+9
+2025
+0
+4
+0
+0
+100.00
 0
