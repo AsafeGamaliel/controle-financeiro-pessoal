@@ -190,16 +190,7 @@ float repetirAteDigitarNumeroFloat(const char mensagem[]) {
 
 // retorna a mensagem do menu principal
 char *obterMensagemMenuPrincipal() {
-    return "\n========= MENU PRINCIPAL =========\n\n"
-        "(1) Adicionar registro.\n"
-        "(2) Listar registros por filtro.\n"
-        "(3) Buscar registro por nome.\n"
-        "(4) Alterar registro.\n"
-        "(5) Remover registro.\n"
-        "(6) Relatório por categoria.\n"
-        "(7) Relatório categoria por mês.\n"
-        "(8) Estatísticas financeiras.\n"
-        "(0) Sair do programa!\n\nOpção: ";
+    return "\n========= MENU PRINCIPAL =========\n\n(1) Adicionar registro.\n(2) Listar todas planilhas.\n(3) Buscar registro por nome.\n(4) Alterar registro.\n(5) Remover registro.\n(6) Relatório por categoria.\n(7) Relatório categoria por mês.\n(8) Estatísticas financeiras.\n(9) Listar registros por filtro.\n(0) Sair do programa!\n\nOpção: ";
 }
 
 // retorna uma mensagem com as opções em forma de menu

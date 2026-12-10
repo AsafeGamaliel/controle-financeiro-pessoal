@@ -21,7 +21,6 @@ Certifique-se de ter o compilador **GCC** instalado e todos os arquivos `.c` e `
 ### 1. Compilação
 Abra o terminal na pasta do projeto e execute:
 ```bash
-gcc main.c geral.c data.c registro.c lista.c planilha.c listaPlanilha.c -o financas
 gcc -Wall -Wextra -std=c99 financas.c listaPlanilha.c noPlanilha.c planilha.c lista.c no.c registro.c data.c geral.c -o financas.exe && financas.exe
 ```
 

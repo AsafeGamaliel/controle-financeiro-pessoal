@@ -15,7 +15,7 @@ typedef struct
 // cria uma planilha e inicializar os meses
 Planilha criarPlanilha(int ano);
 
-// lista as planilhas mensais por filtro
-void listarPlanilhaMensalPorFiltro(Planilha *p, int *mes, int *filtroTipoTransacao, int *filtroCategoria, int *filtroMetodoPagamento, float *filtroValorMinimo);
+// escolhe os filtros, chama o filtrar registro e retorna o vetor dinamico
+Registro *filtrarPlanilhaMensal(Planilha *p, int *mes, int *filtroTipoTransacao, int *filtroCategoria, int *filtroMetodoPagamento, float *filtroValorMinimo, Registro *resultados, int *qtdTotal);
 
 #endif

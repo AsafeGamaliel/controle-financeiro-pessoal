@@ -18,7 +18,7 @@ int main(void) {
                 adicionarRegistroNaPlanilha(&financas);
                 break;
             case 2:
-                listarPlanilhaAnualPorFiltro(&financas);
+                listarTodasPlanilhas(&financas);
                 break;
             case 3:
                 buscarRegistroPorNomeNaPlanilha(&financas);
@@ -37,6 +37,9 @@ int main(void) {
                 break;
             case 8:
                 calcularEstatisticasNaPlanilha(&financas);
+                break;
+            case 9:
+                listarPlanilhaAnualPorFiltro(&financas);
                 break;
             case 0:
                 printf("\nPrograma finalizado com sucesso!\n\n");

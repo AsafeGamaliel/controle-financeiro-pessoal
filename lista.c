@@ -44,37 +44,34 @@ void adicionarRegistro(Lista *lr, Data data) {
     }
 }
 
-// Listar os registros por filtro:
-// (1) tipo de transação
-// (2) categorias
-// (3) método de pagamento
-int listarRegistroMensalPorFiltro(Lista *l, int filtroTipoTransacao, int filtroCategoria, int filtroMetodoPagamento, int filtroValorMinimo) {
+// filtra os registros em um vetor dinamico e retorna eles
+Registro *filtrarRegistroMensal(Lista *l, int filtroTipoTransacao, int filtroCategoria, int filtroMetodoPagamento, float filtroValorMinimo, Registro *resultados, int *qtdTotal) {
+    if (l == NULL || l->inicio == NULL) {
+        return resultados;
+    }
+
+    int erro = 0;
     No *p;
-    int posicao = 0;
-    int encontrouAlgumNoMes = 0;
-
-    for (int i = 0; i < QTD_TIPOS_TRANSACOES; i++)
-    {
-
-        if(filtroTipoTransacao == 0 || filtroTipoTransacao == i + 1) {
+    for (int i = 0; i < QTD_TIPOS_TRANSACOES; i++) {
+        if (filtroTipoTransacao == 0 || filtroTipoTransacao == i + 1) {
             p = l->inicio;
-            while(p != NULL) {
-                if(i == p->info.tipoTransacao - 1) {
-                    if(filtroCategoria == 0 || filtroCategoria == p->info.categoria) {
-                        if(filtroMetodoPagamento == 0 || filtroMetodoPagamento == p->info.metodoPagamento) {
-                            if(filtroValorMinimo <= p->info.valor) {
-                                if(encontrouAlgumNoMes == 0) {
-                                    printf("\n---------------------------------------------------------------------------------------------------------------------------------------------------------\n");
-                                    printf("=================================================== PLANILHA FINANCEIRA: %02d/%04d ===================================================", l->mes, l->ano);
-                                    printf("\n---------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+            while (p != NULL) {
+                if (i == p->info.tipoTransacao - 1) {
+                    if (filtroCategoria == 0 || filtroCategoria == p->info.categoria) {
+                        if (filtroMetodoPagamento == 0 || filtroMetodoPagamento == p->info.metodoPagamento) {
+                            if (filtroValorMinimo <= p->info.valor) {
+                                Registro *temp = realloc(resultados, (*qtdTotal + 1) * sizeof(Registro));
+                                if (temp == NULL) {
+                                    free(resultados);
+                                    *qtdTotal = 0;
+                                    erro = 1;
+                                    i = QTD_TIPOS_TRANSACOES;
+                                    p = NULL;
+                                } else {
+                                    resultados = temp;
+                                    resultados[*qtdTotal] = p->info;
+                                    (*qtdTotal)++;
                                 }
-
-                                if(posicao == 0) {
-                                    exibirCamposListaMensal();
-                                }
-                                posicao++;
-                                encontrouAlgumNoMes = 1;
-                                imprimirRegistroLinha(p->info, posicao);
                             }
                         }
                     }
@@ -82,26 +79,32 @@ int listarRegistroMensalPorFiltro(Lista *l, int filtroTipoTransacao, int filtroC
                 p = p->prox;
             }
         }
-
-        posicao = 0;
     }
-
-    return encontrouAlgumNoMes;
+    if(erro) {
+        return NULL;
+    }
+    return resultados;
 }
 
-//  libera a Lista
+// Função recursiva que libera a memória de trás para frente 
+void liberarNosRecursivo(No *atual) {
+    if (atual == NULL) {
+        return; 
+    }
+
+    liberarNosRecursivo(atual->prox); 
+    free(atual);              
+}
+
+// libera a memória chamando uma recursiva
 void liberarLista(Lista *l) {
     if (l == NULL) {
         return;
     }
 
-    No *atual = l->inicio;
-    while (atual != NULL) {
-        No *prox = atual->prox;
-        free(atual);
-        atual = prox;
-    }
+    liberarNosRecursivo(l->inicio);
 
     l->inicio = NULL;
-    l->tam = 0;
+    l->tam = 0; 
 }
+

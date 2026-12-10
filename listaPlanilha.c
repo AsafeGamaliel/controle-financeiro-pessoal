@@ -17,13 +17,13 @@ void carregarDadosDoArquivo(ListaPlanilhas *lp, const char *nomeArquivo) {
     while (fgets(linha, sizeof(linha), arquivo) != NULL) {
         linha[strcspn(linha, "\r\n")] = '\0';
 
-        if (linha[0] == '\0') continue;
+        if(linha[0] != '\0') {
+            int lidos = sscanf(linha, "%d;%d;%d;%d;%39[^;];%159[^;];%d;%d;%f", &r.tipoTransacao, &r.data.dia, &r.data.mes, &r.data.ano, r.nome, r.descricao, &r.categoria, &r.metodoPagamento, &r.valor);
 
-        int lidos = sscanf(linha, "%d;%d;%d;%d;%39[^;];%159[^;];%d;%d;%f", &r.tipoTransacao, &r.data.dia, &r.data.mes, &r.data.ano, r.nome, r.descricao, &r.categoria, &r.metodoPagamento, &r.valor);
-
-        if (lidos == 9) {
-            inicializarPlanilha(lp, r);
-            carregados++;
+            if (lidos == 9) {
+                inicializarPlanilha(lp, r);
+                carregados++;
+            }
         }
     }
 
@@ -203,6 +203,61 @@ void listarAnos(ListaPlanilhas *lp) {
     printf("\n");
 }
 
+// listar todas planilhas
+void listarTodasPlanilhas(ListaPlanilhas *lp) {
+    if (lp == NULL || lp->inicio == NULL) {
+        printf("\nNão há nenhuma planilha cadastrada!\n");
+        return;
+    }
+
+    NoPlanilha *pp = lp->inicio;
+    int encontrouAlgumGeral = 0;
+
+    printf("\n-----------------------------------------\n");
+    printf("=== TODOS OS REGISTROS ===");
+    printf("\n-----------------------------------------\n");
+
+    while (pp != NULL) {
+        for (int i = 0; i < 12; i++) {
+            Lista *l = &pp->info.meses[i];
+            
+            if (l->inicio != NULL) {
+                int encontrouAlgumNoMes = 0;
+
+                for (int i = 0; i < QTD_TIPOS_TRANSACOES; i++) {
+                    No *p = l->inicio;
+                    int posicao = 0;
+
+                    while (p != NULL) {
+                        if (i == p->info.tipoTransacao - 1) {
+                            if (encontrouAlgumNoMes == 0) {
+                                printf("\n---------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+                                printf("=================================================== PLANILHA FINANCEIRA: %02d/%04d ===================================================", l->mes, l->ano);
+                                printf("\n---------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+                                encontrouAlgumNoMes = 1;
+                                encontrouAlgumGeral = 1;
+                            }
+
+                            if (posicao == 0) {
+                                exibirCamposListaMensal();
+                            }
+
+                            posicao++;
+                            imprimirRegistroLinha(p->info, posicao);
+                        }
+                        p = p->prox;
+                    }
+                }
+            }
+        }
+        pp = pp->prox;
+    }
+
+    if(encontrouAlgumGeral == 0) {
+        printf("\nNenhum registro cadastrado nas planilhas!\n");
+    }
+}
+
 // lista as planilhas anuais por filtros
 void listarPlanilhaAnualPorFiltro(ListaPlanilhas *lp) {
 
@@ -221,6 +276,9 @@ void listarPlanilhaAnualPorFiltro(ListaPlanilhas *lp) {
     int filtroCategoria = -1;
     int filtroMetodoPagamento = -1;
     float filtroValorMinimo = -1.0f;
+
+    Registro *resultados = NULL;
+    int qtdTotal = 0;
 
     printf("\n-----------------------------------------\n");
     printf("=== FILTRAR LISTA ===");
@@ -244,7 +302,7 @@ void listarPlanilhaAnualPorFiltro(ListaPlanilhas *lp) {
 
                     if(pp->info.ano == ano) parar = 1;
                     
-                    listarPlanilhaMensalPorFiltro(&pp->info, &mes, &filtroTipoTransacao, &filtroCategoria, &filtroMetodoPagamento, &filtroValorMinimo);
+                    resultados = filtrarPlanilhaMensal(&pp->info, &mes, &filtroTipoTransacao, &filtroCategoria, &filtroMetodoPagamento, &filtroValorMinimo, resultados, &qtdTotal);
                 }
                 pp = pp->prox;
             }
@@ -253,7 +311,38 @@ void listarPlanilhaAnualPorFiltro(ListaPlanilhas *lp) {
                 printf("Não existe este ano: %d. Digite novamente o ano!\n", ano);
             }
         }
-    } while(ano < 0 || encontrou == 0);    
+    } while(ano < 0 || encontrou == 0);  
+    
+    if (resultados != NULL && qtdTotal > 0) {
+        int mesAtual = -1;
+        int anoAtual = -1;
+        int tipoAtual = -1;
+        int posicao = 0;
+
+        for (int i = 0; i < qtdTotal; i++) {
+            if (resultados[i].data.mes != mesAtual || resultados[i].data.ano != anoAtual) {
+                mesAtual = resultados[i].data.mes;
+                anoAtual = resultados[i].data.ano;
+                tipoAtual = -1;
+
+                printf("\n---------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+                printf("=================================================== PLANILHA FINANCEIRA: %02d/%04d ===================================================", mesAtual, anoAtual);
+                printf("\n---------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+            }
+    
+            if (resultados[i].tipoTransacao != tipoAtual) {
+                tipoAtual = resultados[i].tipoTransacao;
+                posicao = 0;
+                exibirCamposListaMensal();
+            }
+
+            posicao++;
+            imprimirRegistroLinha(resultados[i], posicao);
+        }
+
+        free(resultados);
+        resultados = NULL;
+    }
 }
 
 // busca registro por nome

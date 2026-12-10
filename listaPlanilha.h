@@ -35,6 +35,9 @@ void adicionarRegistroNaPlanilha(ListaPlanilhas *lp);
 // lista os anos que existem dentro da lista de planilha
 void listarAnos(ListaPlanilhas *lp);
 
+// listar todas planilhas
+void listarTodasPlanilhas(ListaPlanilhas *lp);
+
 // lista as planilhas por filtros
 void listarPlanilhaAnualPorFiltro(ListaPlanilhas *lp);
 
